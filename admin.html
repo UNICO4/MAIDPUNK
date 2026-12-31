@@ -126,6 +126,10 @@ fieldset.drop-hover{outline:2px dashed rgba(255,203,0,.55);outline-offset:6px;bo
   <span class="sp"></span>
   <button class="btn btn--sm" id="btnPreview">实时预览</button>
   <button class="btn btn--sm" id="btnReset">恢复线上版本</button>
+  <button class="btn btn--sm" data-op="cloudpush">保存到云端</button>
+  <button class="btn btn--sm" data-op="cloudpull">从云端拉取</button>
+  <button class="btn btn--sm" data-op="imgmigrate" id="btnImgMig">图片搬进仓库</button>
+  <span id="cloudState" style="font-size:11px;color:#6C6A66;margin:0 6px 0 2px;max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
   <button class="btn btn--sm" id="btnImport">导入内容 JSON</button>
   <button class="btn btn--sm" id="btnExportJson">导出内容 JSON</button>
   <button class="btn btn--blue" id="btnExport">导出站点 HTML</button>
@@ -599,7 +603,7 @@ function drawList(){
   var h = '';
   list.forEach(function(it,i){
     h += '<div class="row ' + (!auto && state.idx===i?'on':'') + '" data-idx="' + i + '">' +
-      '<span class="th"><img src="' + thumbOf(it) + '" alt=""></span>' +
+      '<span class="th"><img src="' + pvSrc(thumbOf(it)) + '" alt=""></span>' +
       '<span class="tx"><b>' + (it.title || it.h2 || (auto ? '自动收录' : '（未命名）')) + '</b><span>' + (auto ? '来自 ' + (it.from || '栏目内容') : (kindText(it) + (it.no? ' · '+it.no:''))) + '</span></span>' +
       (auto ? '<span class="ops"></span>' : '<span class="ops"><button data-op="up" title="上移">▲</button><button data-op="down" title="下移">▼</button><button data-op="del" title="删除">✕</button></span>') +
       '</div>';
@@ -646,7 +650,7 @@ function coverBlock(it, showFit, key){
   var src = it[k] || PH;
   var pvStyle = (it.fit === 'contain' && it.tone) ? ' style="background:' + it.tone + '"' : '';
   var h = '<div class="fld"><label>封面图片（一张）</label><div class="cover">' +
-    '<div class="preview" data-drop="cover"' + pvStyle + '><img src="' + src + '" alt=""></div>' +
+    '<div class="preview" data-drop="cover"' + pvStyle + '><img src="' + pvSrc(src) + '" alt=""></div>' +
     '<div class="side">' +
       '<button class="btn btn--sm" data-op="cover" data-key="' + k + '">上传 / 替换图片</button>' +
       '<div class="sm" style="margin-top:8px">也可以直接填图片路径（如 <code>assets/x.jpg</code>）</div>' +
@@ -749,6 +753,28 @@ function ghApi(c){
 }
 function cloudReady(c){ return !!(c.owner && c.repo && c.token); }
 
+/* -------- 预览地址：刚传进仓库的图立刻能看，不用等托管平台部署 -------- */
+var PREV = {};          // 仓库路径 -> 本机 blob URL（本次会话内，上传后即时）
+function rawBase(){
+  var c = cloudCfg();
+  if(!(c.owner && c.repo)) return '';
+  return 'https://raw.githubusercontent.com/' + String(c.owner).trim() + '/' +
+         String(c.repo).trim() + '/' + (c.branch || 'main') + '/';
+}
+function pvSrc(u){
+  if(!u) return u;
+  u = String(u);
+  if(PREV[u]) return PREV[u];
+  if(/^(data:|blob:|https?:|\/\/)/.test(u)) return u;
+  // 只有「刚传进仓库的图」需要走 raw（其余老图相对路径本来就能显示，别折腾）
+  if(/^assets\/up-/.test(u)){ var b = rawBase(); if(b) return b + u; }
+  return u;
+}
+function imgMigCount(){
+  var el = $('btnImgMig');
+  if(el) el.textContent = '图片搬进仓库（' + imgRefs().length + ' 张）';
+}
+
 /* -------- 图片：直接传进仓库 assets/，不塞本地存储 -------- */
 function imgExt(file){
   var t = String(file.type || '').split('/')[1] || 'jpg';
@@ -785,8 +811,10 @@ function storeImage(file, cb){
   var c = cloudCfg();
   if(!cloudReady(c)){ readDataUrl(file, cb); return; }
   var path = 'assets/up-' + imgStamp() + '.' + imgExt(file);
+  var local = '';
+  try{ local = URL.createObjectURL(file); PREV[path] = local; }catch(e){}
   readB64(file, function(b64){
-    ghPutImg(c, path, b64, '上传图片 ' + path, function(p){ toast('已存进仓库 ' + p); cb(p); },
+    ghPutImg(c, path, b64, '上传图片 ' + path, function(p){ PREV[p] = local || PREV[p]; toast('已存进仓库 ' + p); imgMigCount(); cb(p); },
       function(err){
         toast('图片上传失败：' + err.message);
         readDataUrl(file, function(d){ cb(d); });
@@ -849,7 +877,7 @@ function migrateImages(){
   var i = 0, done = 0, total = refs.length;
   function step(){
     if(i >= refs.length){
-      drawList(); drawForm();
+      drawList(); drawForm(); imgMigCount();
       cloudState('已搬 ' + done + '/' + total + ' 张图片进仓库 assets/');
       toast('图片已搬进仓库，现在可以「保存到云端」了');
       return;
@@ -891,6 +919,7 @@ function cloudPull(){
       state.idx = Math.min(keepIdx || 0, Math.max(0, ((secById(state.sec) || {}).items || []).length - 1));
       save(); drawRail(); drawList(); (state.sec === '__text' ? drawText() : drawForm());
       cloudState('已读取云端版本 · 提交时间 ' + (j.commit && j.commit.committer && j.commit.committer.date || ''));
+      imgMigCount();
       toast('已从云端拉取');
     })
     .catch(function(err){ cloudState('读取失败：' + err.message); toast('读取失败'); });
@@ -910,7 +939,7 @@ function slidesBlock(it){
     '<div class="slides">';
   (it.slides||[]).forEach(function(s,i){
     h += '<div class="slide"><button class="x" data-op="sldel" data-i="' + i + '">✕</button>' +
-      '<div class="im"><img src="' + (s.thumb || s.src) + '" alt=""></div>' +
+      '<div class="im"><img src="' + pvSrc(s.thumb || s.src) + '" alt=""></div>' +
       '<div class="lab"><input type="text" data-k="slideLabel" data-i="' + i + '" value="' + esc(s.label||'') + '"></div></div>';
   });
   h += '<div class="slide add" data-op="sladd">＋ 添加图片<br>（可多选）</div></div></fieldset>';
@@ -1000,7 +1029,7 @@ function drawForm(){
     if(it.strip && it.strip.length){
       h += '<div class="hint" style="margin:0 0 8px">这张宽卡用的是三张竖图拼条，不是单张封面。</div><div class="slides">';
       it.strip.forEach(function(p,i){
-        h += '<div class="slide"><div class="im"><img src="' + p.src + '" alt=""></div>' +
+        h += '<div class="slide"><div class="im"><img src="' + pvSrc(p.src) + '" alt=""></div>' +
           '<div class="lab"><button class="btn btn--sm" data-op="strip" data-i="' + i + '" style="width:100%">替换</button></div></div>';
       });
       h += '</div>';
@@ -1066,12 +1095,7 @@ function drawText(){
     '</div>' +
     '<div class="fld"><label>访问 token</label><input type="password" data-c="token" value="' + esc(c.token) + '"><div class="sm">生成入口：<b>github.com/settings/personal-access-tokens/new</b> → 仓库只勾 MAIDPUNK → 权限 <b>Contents: Read and write</b> → 生成后复制 github_pat_ 那串粘到这里。token 只存你本机浏览器，不会进网页。</div></div>' +
     '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-c="auto"' + (c.auto ? ' checked' : '') + '> 改完自动保存到云端（1.5 秒防抖）</label></div>' +
-    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
-      '<button class="btn btn--sm" data-op="cloudpush">保存到云端</button>' +
-      '<button class="btn btn--sm" data-op="cloudpull">从云端拉取</button>' +
-      '<button class="btn btn--sm" data-op="imgmigrate">图片搬进仓库（' + imgRefs().length + ' 张）</button>' +
-      '<span class="sm" id="cloudState" style="margin:0"></span>' +
-    '</div>' +
+    '<div class="sm">保存到云端 / 从云端拉取 / 图片搬进仓库 —— 都在右上角工具条。</div>' +
     '</fieldset>';
   h += '<fieldset><legend>首页 · 栏目索引卡</legend>' +
     '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-o="homeAccent"' + (opt?' checked':'') + '> 开启品牌色点缀（06 小游戏 蓝色）</label>' +
@@ -1306,6 +1330,10 @@ function pvRender(){
     '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' + pvStyle() +
     '<style>html,body{background:#101012}body{margin:0}#pvw{padding:0 0 60px}</style></head>' +
     '<body><div id="pvw">' + out.html + '</div></body></html>';
+  // 预览只替换「刚传进仓库」的图：本次会话用本机 blob（秒出），之后用 raw（提交即可见）
+  Object.keys(PREV).forEach(function(k){ doc = doc.split(k).join(PREV[k]); });
+  var base = rawBase();
+  if(base) doc = doc.replace(/assets\/up-[A-Za-z0-9._\-]+/g, function(m){ return PREV[m] || (base + m); });
   PV.lastH = 420;
   $('pvFrame').srcdoc = doc;
   pvFit();
@@ -1431,7 +1459,7 @@ document.addEventListener('drop', function(e){
   });
 });
 
-drawRail(); drawList(); drawForm();
+drawRail(); drawList(); drawForm(); imgMigCount();
 
 /* 切组、切条目时也让预览跟上 */
 var _drawForm = drawForm, _drawText = drawText;
