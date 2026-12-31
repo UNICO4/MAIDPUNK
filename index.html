@@ -1630,7 +1630,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     return CARDS.map(function (c) {
       var num = c[0], cn = c[1], en = c[2], route = c[3], tone = c[4];
       var cls = 'idx-card';
-      if (accent && (num === '02' || num === '06')) cls += ' is-on' + (num === '06' ? ' is-blue' : '');
+      if (accent && num === '06') cls += ' is-on is-blue';
       return '<a class="' + cls + '" data-tone="' + tone + '" href="#/' + route + '">' +
         '<span class="num">' + num + '</span>' +
         '<span class="name">' + cn + '</span><span class="en">' + en + '</span>' +
