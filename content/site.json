@@ -1,1 +1,660 @@
-{"text":{"badge":"<em>&copy;</em> MAIDPUNK <i>/</i> WEB SSD","h1":"灵感闪存<br>计划","sub":"做点不一样的。","desc":"跨媒介设计师的个人作品集与实验室。","top1":"MP / INDEPENDENT STUDIO","top2":"个人创作站 / VOL_01","foot1":"DESIGN / MAKE / PLAY","noteWork":"数字艺术、绘画与摄影精选","noteLab":"给好奇心留个位置。","ctitle":"LET&#8217;S TALK.","cp":"有趣合作，从一封邮件开始。","copy":"&copy; MAIDPUNK / DESIGN &middot; MAKE &middot; PLAY"},"opts":{"homeAccent":false},"sections":[{"id":"home-feat","label":"首页 · 主精选卡","type":"feat","items":[{"cover":"assets/feat-kitchen.jpg","alt":"奇异厨房系列 主视觉","kicker":"01/数字艺术","num":"#01","title":"奇异厨房<br>系列","pill":"SELECTED FILE/数字艺术","meta":"2024 &middot; Blender","kind":"page","route":"#/visual-design?f=file-01","desc":"","tags":"","slides":[]}]},{"id":"home-flow","page":"home","group":"flow","label":"首页 · 背景作品流","type":"flow","mode":"auto","limit":12,"items":[{"src":"assets/kitchen.jpg","alt":"奇异厨房系列"},{"src":"assets/m-fuji.jpg","alt":"富士山车神"},{"src":"assets/lingdong.jpg","alt":"2024 羚动之夜音乐节视觉全案 KV"},{"src":"assets/roman.jpg","alt":"ROMAN"},{"src":"assets/krusty.jpg","alt":"海绵宝宝：蟹堡王"},{"src":"assets/adventure.jpg","alt":"出门探险要换上新衣服"},{"src":"assets/composition.jpg","alt":"构图张力与色彩的情绪表达"},{"src":"assets/archie.jpg","alt":"Archie and Friends 16"},{"src":"assets/m-tianyuan.jpg","alt":"田园写真"},{"src":"assets/m-heian.jpg","alt":"黑暗料理"},{"src":"assets/m-fdm.jpg","alt":"FDM 层纹结 概念配图"},{"src":"assets/brand-triptych.png","alt":"灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"}]},{"id":"home-mcards","label":"首页 · 三列精选","type":"mcard","max":3,"items":[{"tag":"02 / ARCHIVE","cover":"assets/m-fuji.jpg","alt":"富士山车神","left":"02/数字艺术","right":"Cinema 4D + Octane","title":"富士山车神","kind":"page","route":"#/visual-design?f=file-02","desc":"","tags":"","slides":[]},{"tag":"03 / ARCHIVE","cover":"assets/m-tianyuan.jpg","alt":"田园写真","left":"03/摄影","right":"乡坝头 &middot; 2025","title":"田园写真","kind":"page","route":"#/photography?f=file-03","desc":"","tags":"","slides":[]},{"tag":"04 / ARCHIVE","cover":"assets/m-heian.jpg","alt":"黑暗料理","left":"04/摄影","right":"奇异厨房 &middot; 2025","title":"黑暗料理","kind":"page","route":"#/photography?f=file-04","desc":"","tags":"","slides":[]}]},{"id":"home-wide","label":"首页 · 宽幅卡","type":"wide","max":2,"items":[{"num":"01","cn":"3D 打印","en":"3D PRINT","note":"概念配图","cover":"assets/m-fdm.jpg","alt":"FDM 层纹概念配图","strip":[],"kind":"page","route":"#/3d-print","desc":"","tags":"","slides":[]},{"num":"03","cn":"绘画","en":"PAINTING","note":"05 幅作品","strip":[{"src":"assets/strip1.jpg","alt":"绘画 ROMAN"},{"src":"assets/strip2.jpg","alt":"绘画 出门探险要换上新衣服"},{"src":"assets/strip3.jpg","alt":"绘画 构图张力与色彩的情绪表达"}],"kind":"page","route":"#/painting","desc":"","tags":"","slides":[]}]},{"id":"home-lab","label":"首页 · 实验室","type":"lab","max":2,"items":[{"cover":"assets/lab-games.jpg","alt":"色彩泛滥 游戏封面","kicker":"06 / 小游戏","title":"色彩泛滥","go":"PLAY","kind":"page","route":"#/games","desc":"","tags":"","slides":[]},{"cover":"assets/lab-tools.jpg","alt":"充电小队","kicker":"05 / 小工具","title":"电量看板","go":"查看工具","kind":"page","route":"#/tools","desc":"","tags":"","slides":[]}]},{"id":"pg-3d-banners","page":"3d","group":"banner","label":"3D 打印 · Banner 卡","pageLabel":"3D 打印","route":"#/3d-print","type":"banner","eyebrow":"作品档案","meta":"CONCEPT COVER","variant":"lab","items":[{"cover":"assets/m-fdm.jpg","alt":"FDM 层纹结 概念配图","kicker":"MAIDPUNK <i>/</i> 3D PRINT","h2":"物件与打印实验","desc":"探索形态、层纹与材料的可能性。","cta":"btn","ctaText":"概念配图","ctaTone":"yellow","kind":"gallery","title":"物件与打印实验","sub":"3D PRINT","gdesc":"探索形态、层纹与材料的可能性。","tags":"#3D打印","slides":[{"src":"assets/m-fdm.jpg","label":"概念配图"}]}]},{"id":"pg-3d-items","page":"3d","group":"card","label":"3D 打印 · 作品卡","pageLabel":"3D 打印","route":"#/3d-print","type":"file","eyebrow":"作品卡","meta":"{n} FILES","style":"file","items":[]},{"id":"pg-visual-banners","page":"visual","group":"banner","label":"视觉设计 · Banner 卡","pageLabel":"视觉设计","route":"#/visual-design","type":"banner","eyebrow":"精选视觉项目","meta":"FEATURED FILE","variant":"lab","items":[{"cover":"assets/brand-triptych.png","alt":"灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标","kicker":"MAIDPUNK <i>/</i> BRAND STUDY","h2":"灵感闪存计划","desc":"Logo 演绎 &middot; 品牌识别延展","cta":"btn","ctaText":"品牌视觉","ctaTone":"yellow","kind":"gallery","title":"灵感闪存计划","sub":"BRAND STUDY","gdesc":"Logo 演绎 · 品牌识别延展","tags":"#品牌 #Logo","slides":[{"src":"assets/panel-black.png","label":"黑底黄标"},{"src":"assets/panel-blue.png","label":"蓝底白标"},{"src":"assets/panel-yellow.png","label":"黄底黑标"}]}]},{"id":"pg-visual-items","page":"visual","group":"card","label":"视觉设计 · 作品卡","pageLabel":"视觉设计","route":"#/visual-design","type":"file","eyebrow":"数字艺术","meta":"DIGITAL ART","style":"file","items":[{"id":"file-01","no":"FILE 01","meta":"2024 &middot; Blender","cover":"assets/kitchen.jpg","alt":"奇异厨房系列","title":"奇异厨房系列","poster":false,"kind":"page","route":"#/visual-design?f=file-01","slides":[],"tone":"#332319"},{"id":"file-02","no":"FILE 02","meta":"Cinema 4D + Octane","cover":"assets/m-fuji.jpg","alt":"富士山车神","title":"富士山车神","poster":false,"kind":"page","route":"#/visual-design?f=file-02","slides":[],"tone":"#23292E"},{"id":"file-03","no":"FILE 03","cover":"assets/lingdong.jpg","alt":"2024 羚动之夜音乐节视觉全案 KV","title":"2024 羚动之夜音乐节视觉全案 KV","poster":true,"fit":"contain","tagText":"站酷原作","kind":"link","href":"https://www.zcool.com.cn/work/ZNzA4MDUzODg=.html","slides":[],"tone":"#191E2B"}]},{"id":"pg-paint-banners","page":"paint","group":"banner","label":"绘画 · Banner 卡","pageLabel":"绘画","route":"#/painting","type":"banner","eyebrow":"精选绘画","meta":"FEATURED FILE","variant":"lab","items":[]},{"id":"pg-paint-items","page":"paint","group":"card","label":"绘画 · 作品卡","pageLabel":"绘画","route":"#/painting","type":"paint","eyebrow":"绘画作品","meta":"{n} FILES","style":"paint","items":[{"fit":"contain","stage":"roman","no":"01","title":"ROMAN","cover":"assets/roman.jpg","alt":"ROMAN","kind":"gallery","sub":"PAINTING","tags":"#绘画","slides":[{"src":"assets/roman.jpg","label":"全幅"}],"tone":"#21252A"},{"fit":"contain","stage":"krusty","no":"02","title":"海绵宝宝：蟹堡王","cover":"assets/krusty.jpg","alt":"海绵宝宝：蟹堡王","kind":"gallery","sub":"PAINTING","tags":"#绘画","slides":[{"src":"assets/krusty.jpg","label":"全幅"}],"tone":"#273232"},{"fit":"contain","stage":"adventure","no":"03","title":"出门探险要换上新衣服","cover":"assets/adventure.jpg","alt":"出门探险要换上新衣服","kind":"gallery","sub":"PAINTING","tags":"#绘画","slides":[{"src":"assets/adventure.jpg","label":"全幅"}],"tone":"#293334"},{"fit":"contain","stage":"composition","no":"04","title":"构图张力与色彩的情绪表达","cover":"assets/composition.jpg","alt":"构图张力与色彩的情绪表达","kind":"gallery","sub":"PAINTING","tags":"#绘画","slides":[{"src":"assets/composition.jpg","label":"全幅"}],"tone":"#2C2F39"},{"fit":"contain","stage":"archie","no":"05","title":"Archie and Friends 16","cover":"assets/archie.jpg","alt":"Archie and Friends 16","kind":"gallery","sub":"PAINTING","tags":"#绘画","slides":[{"src":"assets/archie.jpg","label":"全幅"}],"tone":"#2D261D"}]},{"id":"pg-photo-banners","page":"photo","group":"banner","label":"摄影 · Banner 卡","pageLabel":"摄影","route":"#/photography","type":"banner","eyebrow":"精选摄影","meta":"FEATURED FILE","variant":"lab","items":[]},{"id":"pg-photo-items","page":"photo","group":"card","label":"摄影 · 作品卡","pageLabel":"摄影","route":"#/photography","type":"photo","eyebrow":"摄影作品","meta":"{n} FILES","style":"photo","items":[{"id":"file-03","no":"FILE 03","sub":"乡坝头 &middot; 2025","title":"田园写真","cover":"assets/m-tianyuan.jpg","alt":"田园写真","kind":"gallery","gdesc":"天快黑了，画面里却多出了一点光。远处的楼房渐渐暗下去，栏杆前的两个人还抱在一起。","tags":"#摄影 #暮色","slides":[{"src":"assets/tianyuan-detail.jpg","thumb":"assets/tianyuan-thumb1.jpg","label":"主图"},{"src":"assets/tianyuan-detail.jpg","thumb":"assets/tianyuan-thumb2.jpg","label":"局部"}],"tone":"#21242C"},{"id":"file-04","no":"FILE 04","sub":"奇异厨房 &middot; 2025","title":"黑暗料理","cover":"assets/m-heian.jpg","alt":"黑暗料理","kind":"gallery","gdesc":"乍看只是一盘红油和辣椒。再看一眼，盘子中央有张猴脸，正从辣椒堆里望出来。","tags":"#摄影 #奇异厨房","slides":[{"src":"assets/heian-detail.jpg","thumb":"assets/heian-thumb1.jpg","label":"主图"},{"src":"assets/heian-detail.jpg","thumb":"assets/heian-thumb2.jpg","label":"局部"}],"tone":"#32251D"}]},{"id":"pg-tools-banners","page":"tools","group":"banner","label":"小工具 · Banner 卡","pageLabel":"小工具","route":"#/tools","type":"banner","eyebrow":"实验室档案","meta":"{n} TOOL","variant":"lab","items":[{"cover":"assets/lab-tools.jpg","alt":"充电小队","kicker":"PLAY LAB <i>/</i> TOOL 01","h2":"电量看板","desc":"查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。","cta":"btn","ctaText":"打开电量看板","ctaTone":"blue","kind":"link","href":"https://bcnvymi4ywp8.doubao.link/app/app_17n0d4mxhys","title":"电量看板","sub":"PLAY LAB / TOOL 01","tags":"#小工具","slides":[{"src":"assets/lab-tools.jpg","label":"封面"}]}]},{"id":"pg-tools-items","page":"tools","group":"card","label":"小工具 · 作品卡","pageLabel":"小工具","route":"#/tools","type":"file","eyebrow":"实验作品","meta":"{n} FILES","style":"file","items":[]},{"id":"pg-games-banners","page":"games","group":"banner","label":"小游戏 · Banner 卡","pageLabel":"小游戏","route":"#/games","type":"banner","eyebrow":"已收录游戏","meta":"{n} FILE","variant":"lab","items":[{"cover":"assets/lab-games.jpg","alt":"色彩泛滥 游戏封面","kicker":"PLAY LAB <i>/</i> GAME 01","h2":"色彩泛滥","desc":"经典策略益智小游戏","cta":"btn","ctaText":"游戏预览","ctaTone":"blue","kind":"gallery","title":"色彩泛滥","sub":"PLAY LAB / GAME 01","gdesc":"经典策略益智小游戏","tags":"#小游戏","slides":[{"src":"assets/lab-games.jpg","label":"游戏封面"}]}]},{"id":"pg-games-items","page":"games","group":"card","label":"小游戏 · 作品卡","pageLabel":"小游戏","route":"#/games","type":"file","eyebrow":"游戏作品","meta":"{n} FILES","style":"file","items":[]}]}
+{
+  "text": {
+    "badge": "<em>©</em> MAIDPUNK <i>/</i> WEB SSD",
+    "h1": "灵感闪存<br>计划",
+    "sub": "做点不一样的。",
+    "desc": "跨媒介设计师的个人作品集与实验室。",
+    "top1": "MP / INDEPENDENT STUDIO",
+    "top2": "个人创作站 / VOL_01",
+    "foot1": "DESIGN / MAKE / PLAY",
+    "noteWork": "数字艺术、绘画与摄影精选",
+    "noteLab": "给好奇心留个位置。",
+    "ctitle": "LET’S TALK.",
+    "cp": "有趣合作，从一封邮件开始。",
+    "copy": "© MAIDPUNK / DESIGN · MAKE · PLAY"
+  },
+  "opts": {
+    "homeAccent": false
+  },
+  "sections": [
+    {
+      "id": "home-feat",
+      "label": "首页 · 主精选卡",
+      "type": "feat",
+      "items": [
+        {
+          "cover": "assets/feat-kitchen.jpg",
+          "alt": "奇异厨房系列 主视觉",
+          "kicker": "01/数字艺术",
+          "num": "#01",
+          "title": "奇异厨房<br>系列",
+          "pill": "SELECTED FILE/数字艺术",
+          "meta": "2024 · Blender",
+          "kind": "page",
+          "route": "#/visual-design?f=file-01",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        }
+      ]
+    },
+    {
+      "id": "home-flow",
+      "page": "home",
+      "group": "flow",
+      "label": "首页 · 背景作品流",
+      "type": "flow",
+      "mode": "auto",
+      "limit": 12,
+      "items": [
+        {
+          "src": "assets/kitchen.jpg",
+          "alt": "奇异厨房系列"
+        },
+        {
+          "src": "assets/m-fuji.jpg",
+          "alt": "富士山车神"
+        },
+        {
+          "src": "assets/lingdong.jpg",
+          "alt": "2024 羚动之夜音乐节视觉全案 KV"
+        },
+        {
+          "src": "assets/roman.jpg",
+          "alt": "ROMAN"
+        },
+        {
+          "src": "assets/krusty.jpg",
+          "alt": "海绵宝宝：蟹堡王"
+        },
+        {
+          "src": "assets/adventure.jpg",
+          "alt": "出门探险要换上新衣服"
+        },
+        {
+          "src": "assets/composition.jpg",
+          "alt": "构图张力与色彩的情绪表达"
+        },
+        {
+          "src": "assets/archie.jpg",
+          "alt": "Archie and Friends 16"
+        },
+        {
+          "src": "assets/m-tianyuan.jpg",
+          "alt": "田园写真"
+        },
+        {
+          "src": "assets/m-heian.jpg",
+          "alt": "黑暗料理"
+        },
+        {
+          "src": "assets/m-fdm.jpg",
+          "alt": "FDM 层纹结 概念配图"
+        },
+        {
+          "src": "assets/brand-triptych.png",
+          "alt": "灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"
+        }
+      ]
+    },
+    {
+      "id": "home-mcards",
+      "label": "首页 · 三列精选",
+      "type": "mcard",
+      "max": 3,
+      "items": [
+        {
+          "tag": "02 / ARCHIVE",
+          "cover": "assets/m-fuji.jpg",
+          "alt": "富士山车神",
+          "left": "02/数字艺术",
+          "right": "Cinema 4D + Octane",
+          "title": "富士山车神",
+          "kind": "page",
+          "route": "#/visual-design?f=file-02",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        },
+        {
+          "tag": "03 / ARCHIVE",
+          "cover": "assets/m-tianyuan.jpg",
+          "alt": "田园写真",
+          "left": "03/摄影",
+          "right": "乡坝头 · 2025",
+          "title": "田园写真",
+          "kind": "page",
+          "route": "#/photography?f=file-03",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        },
+        {
+          "tag": "04 / ARCHIVE",
+          "cover": "assets/m-heian.jpg",
+          "alt": "黑暗料理",
+          "left": "04/摄影",
+          "right": "奇异厨房 · 2025",
+          "title": "黑暗料理",
+          "kind": "page",
+          "route": "#/photography?f=file-04",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        }
+      ]
+    },
+    {
+      "id": "home-wide",
+      "label": "首页 · 宽幅卡",
+      "type": "wide",
+      "max": 2,
+      "items": [
+        {
+          "num": "01",
+          "cn": "3D 打印",
+          "en": "3D PRINT",
+          "note": "概念配图",
+          "cover": "assets/m-fdm.jpg",
+          "alt": "FDM 层纹概念配图",
+          "strip": [],
+          "kind": "page",
+          "route": "#/3d-print",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        },
+        {
+          "num": "03",
+          "cn": "绘画",
+          "en": "PAINTING",
+          "note": "05 幅作品",
+          "strip": [
+            {
+              "src": "assets/strip1.jpg",
+              "alt": "绘画 ROMAN"
+            },
+            {
+              "src": "assets/strip2.jpg",
+              "alt": "绘画 出门探险要换上新衣服"
+            },
+            {
+              "src": "assets/strip3.jpg",
+              "alt": "绘画 构图张力与色彩的情绪表达"
+            }
+          ],
+          "kind": "page",
+          "route": "#/painting",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        }
+      ]
+    },
+    {
+      "id": "home-lab",
+      "label": "首页 · 实验室",
+      "type": "lab",
+      "max": 2,
+      "items": [
+        {
+          "cover": "assets/lab-games.jpg",
+          "alt": "色彩泛滥 游戏封面",
+          "kicker": "06 / 小游戏",
+          "title": "色彩泛滥",
+          "go": "PLAY",
+          "kind": "page",
+          "route": "#/games",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        },
+        {
+          "cover": "assets/lab-tools.jpg",
+          "alt": "充电小队",
+          "kicker": "05 / 小工具",
+          "title": "电量看板",
+          "go": "查看工具",
+          "kind": "page",
+          "route": "#/tools",
+          "desc": "",
+          "tags": "",
+          "slides": []
+        }
+      ]
+    },
+    {
+      "id": "pg-3d-banners",
+      "page": "3d",
+      "group": "banner",
+      "label": "3D 打印 · Banner 卡",
+      "pageLabel": "3D 打印",
+      "route": "#/3d-print",
+      "type": "banner",
+      "eyebrow": "作品档案",
+      "meta": "CONCEPT COVER",
+      "variant": "lab",
+      "items": [
+        {
+          "cover": "assets/m-fdm.jpg",
+          "alt": "FDM 层纹结 概念配图",
+          "kicker": "MAIDPUNK <i>/</i> 3D PRINT",
+          "h2": "物件与打印实验",
+          "desc": "探索形态、层纹与材料的可能性。",
+          "cta": "btn",
+          "ctaText": "概念配图",
+          "ctaTone": "yellow",
+          "kind": "gallery",
+          "title": "物件与打印实验",
+          "sub": "3D PRINT",
+          "gdesc": "探索形态、层纹与材料的可能性。",
+          "tags": "#3D打印",
+          "slides": [
+            {
+              "src": "assets/m-fdm.jpg",
+              "label": "概念配图"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-3d-items",
+      "page": "3d",
+      "group": "card",
+      "label": "3D 打印 · 作品卡",
+      "pageLabel": "3D 打印",
+      "route": "#/3d-print",
+      "type": "file",
+      "eyebrow": "作品卡",
+      "meta": "{n} FILES",
+      "style": "file",
+      "items": []
+    },
+    {
+      "id": "pg-visual-banners",
+      "page": "visual",
+      "group": "banner",
+      "label": "视觉设计 · Banner 卡",
+      "pageLabel": "视觉设计",
+      "route": "#/visual-design",
+      "type": "banner",
+      "eyebrow": "精选视觉项目",
+      "meta": "FEATURED FILE",
+      "variant": "lab",
+      "items": [
+        {
+          "cover": "assets/brand-triptych.png",
+          "alt": "灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标",
+          "kicker": "MAIDPUNK <i>/</i> BRAND STUDY",
+          "h2": "灵感闪存计划",
+          "desc": "Logo 演绎 · 品牌识别延展",
+          "cta": "btn",
+          "ctaText": "品牌视觉",
+          "ctaTone": "yellow",
+          "kind": "gallery",
+          "title": "灵感闪存计划",
+          "sub": "BRAND STUDY",
+          "gdesc": "Logo 演绎 · 品牌识别延展",
+          "tags": "#品牌 #Logo",
+          "slides": [
+            {
+              "src": "assets/panel-black.png",
+              "label": "黑底黄标"
+            },
+            {
+              "src": "assets/panel-blue.png",
+              "label": "蓝底白标"
+            },
+            {
+              "src": "assets/panel-yellow.png",
+              "label": "黄底黑标"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-visual-items",
+      "page": "visual",
+      "group": "card",
+      "label": "视觉设计 · 作品卡",
+      "pageLabel": "视觉设计",
+      "route": "#/visual-design",
+      "type": "file",
+      "eyebrow": "数字艺术",
+      "meta": "DIGITAL ART",
+      "style": "file",
+      "items": [
+        {
+          "id": "file-01",
+          "no": "FILE 01",
+          "meta": "2024 · Blender",
+          "cover": "assets/kitchen.jpg",
+          "alt": "奇异厨房系列",
+          "title": "奇异厨房系列",
+          "poster": false,
+          "kind": "page",
+          "route": "#/visual-design?f=file-01",
+          "slides": [],
+          "tone": "#332319"
+        },
+        {
+          "id": "file-02",
+          "no": "FILE 02",
+          "meta": "Cinema 4D + Octane",
+          "cover": "assets/m-fuji.jpg",
+          "alt": "富士山车神",
+          "title": "富士山车神",
+          "poster": false,
+          "kind": "page",
+          "route": "#/visual-design?f=file-02",
+          "slides": [],
+          "tone": "#23292E"
+        },
+        {
+          "id": "file-03",
+          "no": "FILE 03",
+          "cover": "assets/lingdong.jpg",
+          "alt": "2024 羚动之夜音乐节视觉全案 KV",
+          "title": "2024 羚动之夜音乐节视觉全案 KV",
+          "poster": true,
+          "fit": "contain",
+          "tagText": "站酷原作",
+          "kind": "link",
+          "href": "https://www.zcool.com.cn/work/ZNzA4MDUzODg=.html",
+          "slides": [],
+          "tone": "#191E2B"
+        }
+      ]
+    },
+    {
+      "id": "pg-paint-banners",
+      "page": "paint",
+      "group": "banner",
+      "label": "绘画 · Banner 卡",
+      "pageLabel": "绘画",
+      "route": "#/painting",
+      "type": "banner",
+      "eyebrow": "精选绘画",
+      "meta": "FEATURED FILE",
+      "variant": "lab",
+      "items": []
+    },
+    {
+      "id": "pg-paint-items",
+      "page": "paint",
+      "group": "card",
+      "label": "绘画 · 作品卡",
+      "pageLabel": "绘画",
+      "route": "#/painting",
+      "type": "paint",
+      "eyebrow": "绘画作品",
+      "meta": "{n} FILES",
+      "style": "paint",
+      "items": [
+        {
+          "fit": "contain",
+          "stage": "roman",
+          "no": "01",
+          "title": "ROMAN",
+          "cover": "assets/roman.jpg",
+          "alt": "ROMAN",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/roman.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#21252A"
+        },
+        {
+          "fit": "contain",
+          "stage": "krusty",
+          "no": "02",
+          "title": "海绵宝宝：蟹堡王",
+          "cover": "assets/krusty.jpg",
+          "alt": "海绵宝宝：蟹堡王",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/krusty.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#273232"
+        },
+        {
+          "fit": "contain",
+          "stage": "adventure",
+          "no": "03",
+          "title": "出门探险要换上新衣服",
+          "cover": "assets/adventure.jpg",
+          "alt": "出门探险要换上新衣服",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/adventure.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#293334"
+        },
+        {
+          "fit": "contain",
+          "stage": "composition",
+          "no": "04",
+          "title": "构图张力与色彩的情绪表达",
+          "cover": "assets/composition.jpg",
+          "alt": "构图张力与色彩的情绪表达",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/composition.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#2C2F39"
+        },
+        {
+          "fit": "contain",
+          "stage": "archie",
+          "no": "05",
+          "title": "Archie and Friends 16",
+          "cover": "assets/archie.jpg",
+          "alt": "Archie and Friends 16",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/archie.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#2D261D"
+        }
+      ]
+    },
+    {
+      "id": "pg-photo-banners",
+      "page": "photo",
+      "group": "banner",
+      "label": "摄影 · Banner 卡",
+      "pageLabel": "摄影",
+      "route": "#/photography",
+      "type": "banner",
+      "eyebrow": "精选摄影",
+      "meta": "FEATURED FILE",
+      "variant": "lab",
+      "items": []
+    },
+    {
+      "id": "pg-photo-items",
+      "page": "photo",
+      "group": "card",
+      "label": "摄影 · 作品卡",
+      "pageLabel": "摄影",
+      "route": "#/photography",
+      "type": "photo",
+      "eyebrow": "摄影作品",
+      "meta": "{n} FILES",
+      "style": "photo",
+      "items": [
+        {
+          "id": "file-03",
+          "no": "FILE 03",
+          "sub": "乡坝头 · 2025",
+          "title": "田园写真",
+          "cover": "assets/m-tianyuan.jpg",
+          "alt": "田园写真",
+          "kind": "gallery",
+          "gdesc": "天快黑了，画面里却多出了一点光。远处的楼房渐渐暗下去，栏杆前的两个人还抱在一起。",
+          "tags": "#摄影 #暮色",
+          "slides": [
+            {
+              "src": "assets/tianyuan-detail.jpg",
+              "thumb": "assets/tianyuan-thumb1.jpg",
+              "label": "主图"
+            },
+            {
+              "src": "assets/tianyuan-detail.jpg",
+              "thumb": "assets/tianyuan-thumb2.jpg",
+              "label": "局部"
+            }
+          ],
+          "tone": "#21242C"
+        },
+        {
+          "id": "file-04",
+          "no": "FILE 04",
+          "sub": "奇异厨房 · 2025",
+          "title": "黑暗料理",
+          "cover": "assets/m-heian.jpg",
+          "alt": "黑暗料理",
+          "kind": "gallery",
+          "gdesc": "乍看只是一盘红油和辣椒。再看一眼，盘子中央有张猴脸，正从辣椒堆里望出来。",
+          "tags": "#摄影 #奇异厨房",
+          "slides": [
+            {
+              "src": "assets/heian-detail.jpg",
+              "thumb": "assets/heian-thumb1.jpg",
+              "label": "主图"
+            },
+            {
+              "src": "assets/heian-detail.jpg",
+              "thumb": "assets/heian-thumb2.jpg",
+              "label": "局部"
+            }
+          ],
+          "tone": "#32251D"
+        }
+      ]
+    },
+    {
+      "id": "pg-tools-banners",
+      "page": "tools",
+      "group": "banner",
+      "label": "小工具 · Banner 卡",
+      "pageLabel": "小工具",
+      "route": "#/tools",
+      "type": "banner",
+      "eyebrow": "实验室档案",
+      "meta": "{n} TOOL",
+      "variant": "lab",
+      "items": [
+        {
+          "cover": "assets/lab-tools.jpg",
+          "alt": "充电小队",
+          "kicker": "PLAY LAB <i>/</i> TOOL 01",
+          "h2": "电量看板",
+          "desc": "查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。",
+          "cta": "btn",
+          "ctaText": "打开电量看板",
+          "ctaTone": "blue",
+          "kind": "link",
+          "href": "https://bcnvymi4ywp8.doubao.link/app/app_17n0d4mxhys",
+          "title": "电量看板",
+          "sub": "PLAY LAB / TOOL 01",
+          "tags": "#小工具",
+          "slides": [
+            {
+              "src": "assets/lab-tools.jpg",
+              "label": "封面"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-tools-items",
+      "page": "tools",
+      "group": "card",
+      "label": "小工具 · 作品卡",
+      "pageLabel": "小工具",
+      "route": "#/tools",
+      "type": "file",
+      "eyebrow": "实验作品",
+      "meta": "{n} FILES",
+      "style": "file",
+      "items": []
+    },
+    {
+      "id": "pg-games-banners",
+      "page": "games",
+      "group": "banner",
+      "label": "小游戏 · Banner 卡",
+      "pageLabel": "小游戏",
+      "route": "#/games",
+      "type": "banner",
+      "eyebrow": "已收录游戏",
+      "meta": "{n} FILE",
+      "variant": "lab",
+      "items": [
+        {
+          "cover": "assets/lab-games.jpg",
+          "alt": "色彩泛滥 游戏封面",
+          "kicker": "PLAY LAB <i>/</i> GAME 01",
+          "h2": "色彩泛滥",
+          "desc": "经典策略益智小游戏",
+          "cta": "btn",
+          "ctaText": "游戏预览",
+          "ctaTone": "blue",
+          "kind": "gallery",
+          "title": "色彩泛滥",
+          "sub": "PLAY LAB / GAME 01",
+          "gdesc": "经典策略益智小游戏",
+          "tags": "#小游戏",
+          "slides": [
+            {
+              "src": "assets/lab-games.jpg",
+              "label": "游戏封面"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pg-games-items",
+      "page": "games",
+      "group": "card",
+      "label": "小游戏 · 作品卡",
+      "pageLabel": "小游戏",
+      "route": "#/games",
+      "type": "file",
+      "eyebrow": "游戏作品",
+      "meta": "{n} FILES",
+      "style": "file",
+      "items": []
+    }
+  ]
+}
