@@ -452,7 +452,7 @@
           "stage": "composition",
           "no": "04",
           "title": "构图张力与色彩的情绪表达",
-          "cover": "assets/composition.jpg",
+          "cover": "assets/up-20270101-045713-ju4e.png",
           "alt": "构图张力与色彩的情绪表达",
           "kind": "gallery",
           "sub": "PAINTING",
@@ -461,6 +461,10 @@
             {
               "src": "assets/composition.jpg",
               "label": "全幅"
+            },
+            {
+              "src": "assets/up-20270101-045730-xvec.png",
+              "label": ""
             }
           ],
           "tone": "#2C2F39"
