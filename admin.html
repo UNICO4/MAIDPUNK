@@ -521,9 +521,19 @@ var store = load();
 var state = { sec: store.sections[0].id, idx: 0 };
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
+var TOKEN_KEY = 'maidpunk-token';
 function load(){
-  try{ var raw = localStorage.getItem(KEY); if(raw){ var m = JSON.parse(raw); if(m && m.sections && m.sections[0] && m.sections[0].page !== undefined) return m; } }catch(e){}
-  return clone(SEED);
+  var m = null;
+  try{ var raw = localStorage.getItem(KEY); if(raw){ m = JSON.parse(raw); if(!(m && m.sections && m.sections.length && m.sections[0] && m.sections[0].id)) m = null; } }catch(e){ m = null; }
+  if(!m) m = clone(SEED);
+  // token 单独存一份：即使内容被重置 / 导入导出换了内容，也不用重新粘
+  var tk = ''; try{ tk = localStorage.getItem(TOKEN_KEY) || ''; }catch(e){}
+  if(tk){
+    m.opts = m.opts || {};
+    m.opts.cloud = m.opts.cloud || {};
+    if(!m.opts.cloud.token) m.opts.cloud.token = tk;
+  }
+  return m;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){ toast('保存失败：浏览器本地存储已满'); } pvSchedule(); if(typeof cloudAuto === 'function') cloudAuto(); }
 function secById(id){ for(var i=0;i<store.sections.length;i++) if(store.sections[i].id===id) return store.sections[i]; return null; }
@@ -1067,6 +1077,9 @@ document.addEventListener('input', function(e){
     store.opts = store.opts || {};
     store.opts.cloud = store.opts.cloud || {};
     store.opts.cloud[t.getAttribute('data-c')] = t.type === 'checkbox' ? t.checked : t.value;
+    if(t.getAttribute('data-c') === 'token'){
+      try{ if(t.value) localStorage.setItem(TOKEN_KEY, t.value); else localStorage.removeItem(TOKEN_KEY); }catch(e){}
+    }
     cloudMute = true; try{ save(); } finally { cloudMute = false; }
     return;
   }
