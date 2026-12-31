@@ -535,7 +535,7 @@ function load(){
   }
   return m;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){ toast('保存失败：浏览器本地存储已满'); } pvSchedule(); if(typeof cloudAuto === 'function') cloudAuto(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){ toast('本地存储已满（图片内嵌太大）：到「站点文案」点「图片搬进仓库」即可释放'); } pvSchedule(); if(typeof cloudAuto === 'function') cloudAuto(); }
 function secById(id){ for(var i=0;i<store.sections.length;i++) if(store.sections[i].id===id) return store.sections[i]; return null; }
 function $(id){ return document.getElementById(id); }
 function toast(msg){
@@ -742,6 +742,51 @@ function ghApi(c){
 }
 function cloudReady(c){ return !!(c.owner && c.repo && c.token); }
 
+/* -------- 图片：直接传进仓库 assets/，不塞本地存储 -------- */
+function imgExt(file){
+  var t = String(file.type || '').split('/')[1] || 'jpg';
+  if(t === 'jpeg') t = 'jpg';
+  if(t === 'svg+xml') t = 'svg';
+  return t;
+}
+function imgStamp(){
+  var d = new Date(), p = function(n){ return ('0' + n).slice(-2); };
+  return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '-' +
+    p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '-' + Math.random().toString(36).slice(2,6);
+}
+function readB64(file, cb){
+  var fr = new FileReader();
+  fr.onload = function(){ var s = String(fr.result); cb(s.slice(s.indexOf(',') + 1)); };
+  fr.readAsDataURL(file);
+}
+function readDataUrl(file, cb){
+  var fr = new FileReader();
+  fr.onload = function(){ cb(String(fr.result)); };
+  fr.readAsDataURL(file);
+}
+function ghPutImg(c, path, b64, msg, ok, fail){
+  var url = 'https://api.github.com/repos/' + String(c.owner||'').trim() + '/' + String(c.repo||'').trim() +
+            '/contents/' + encodeURI(path);
+  var h = ghHeaders(c); h['Content-Type'] = 'application/json';
+  fetch(url, {method:'PUT', headers:h, body: JSON.stringify({message: msg || ('图片 ' + path), content: b64, branch: c.branch || 'main'})})
+    .then(function(r){ if(r.ok) return r.json(); return r.text().then(function(t){ throw new Error(r.status + ' ' + String(t).slice(0,120)); }); })
+    .then(function(){ ok(path); })
+    .catch(function(err){ fail && fail(err); });
+}
+// 选/拖进来的图片：有 token 就传仓库，没有就退回内嵌
+function storeImage(file, cb){
+  var c = cloudCfg();
+  if(!cloudReady(c)){ readDataUrl(file, cb); return; }
+  var path = 'assets/up-' + imgStamp() + '.' + imgExt(file);
+  readB64(file, function(b64){
+    ghPutImg(c, path, b64, '上传图片 ' + path, function(p){ toast('已存进仓库 ' + p); cb(p); },
+      function(err){
+        toast('图片上传失败：' + err.message);
+        readDataUrl(file, function(d){ cb(d); });
+      });
+  });
+}
+
 function cloudOut(){
   // 云端只存内容，绝不带 token / 云端配置（GitHub 推送保护会判定为密钥泄露而 409）
   var m = clone(store);
@@ -774,6 +819,49 @@ function cloudPush(silent){
       cloudState('保存失败：' + err.message);
       if(!silent) toast('保存失败，看看下面的提示');
     });
+}
+function imgRefs(){
+  var out = [];
+  (store.sections||[]).forEach(function(s){
+    (s.items||[]).forEach(function(it){
+      ['cover','src','thumb'].forEach(function(k){
+        if(typeof it[k]==='string' && it[k].indexOf('data:image')===0) out.push([it,k]);
+      });
+      (it.slides||[]).forEach(function(sl){
+        if(sl && typeof sl.src==='string' && sl.src.indexOf('data:image')===0) out.push([sl,'src']);
+      });
+    });
+  });
+  return out;
+}
+function migrateImages(){
+  var refs = imgRefs();
+  if(!refs.length){ cloudState('没有内嵌图片，不用搬'); return; }
+  var c = cloudCfg();
+  if(!cloudReady(c)){ cloudState('先在下面填 账号 / 仓库 / token'); toast('云端还没配置完'); return; }
+  var i = 0, done = 0, total = refs.length;
+  function step(){
+    if(i >= refs.length){
+      drawList(); drawForm();
+      cloudState('已搬 ' + done + '/' + total + ' 张图片进仓库 assets/');
+      toast('图片已搬进仓库，现在可以「保存到云端」了');
+      return;
+    }
+    var pair = refs[i++], obj = pair[0], key = pair[1], dataUri = obj[key];
+    cloudState('正在上传 ' + i + '/' + total + '…');
+    fetch(dataUri).then(function(r){ return r.blob(); }).then(function(blob){
+      var ext = String(blob.type.split('/')[1] || 'jpg').replace('jpeg','jpg').replace('svg+xml','svg');
+      var path = 'assets/up-' + imgStamp() + '.' + ext;
+      readB64(blob, function(b64){
+        ghPutImg(c, path, b64, '内嵌图片搬进仓库 ' + path, function(p){
+          obj[key] = p; done++;
+          cloudMute = true; try{ save(); } finally { cloudMute = false; }
+          step();
+        }, function(err){ cloudState('上传失败：' + err.message); });
+      });
+    });
+  }
+  step();
 }
 function cloudPull(){
   var c = cloudCfg();
@@ -974,6 +1062,7 @@ function drawText(){
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
       '<button class="btn btn--sm" data-op="cloudpush">保存到云端</button>' +
       '<button class="btn btn--sm" data-op="cloudpull">从云端拉取</button>' +
+      '<button class="btn btn--sm" data-op="imgmigrate">图片搬进仓库（' + imgRefs().length + ' 张）</button>' +
       '<span class="sm" id="cloudState" style="margin:0"></span>' +
     '</div>' +
     '</fieldset>';
@@ -998,12 +1087,10 @@ $('pickImg').addEventListener('change', function(e){
   if(!cb || !files.length) return;
   var out = [], left = files.length;
   files.forEach(function(f, i){
-    var fr = new FileReader();
-    fr.onload = function(){
-      out[i] = fr.result; left--;
+    storeImage(f, function(u){
+      out[i] = u; left--;
       if(!left) cb(out);
-    };
-    fr.readAsDataURL(f);
+    });
   });
 });
 function pickImages(multi, cb){ pickCb = cb; $('pickImg').multiple = !!multi; $('pickImg').click(); }
@@ -1029,6 +1116,7 @@ document.addEventListener('click', function(e){
   var op = opEl.getAttribute('data-op');
   if(op === 'cloudpush'){ cloudPush(false); return; }
   if(op === 'cloudpull'){ cloudPull(); return; }
+  if(op === 'imgmigrate'){ migrateImages(); return; }
   var s = secById(state.sec); if(!s) return;
 
   if(op === 'add'){
@@ -1262,12 +1350,10 @@ function readImages(files, cb){
   if(!list.length){ cb([]); return; }
   var out = [], left = list.length;
   list.forEach(function(f,i){
-    var fr = new FileReader();
-    fr.onload = function(){
-      out[i] = {url: fr.result, name: String(f.name||'').replace(/\.[^.]+$/,'').slice(0,40)};
+    storeImage(f, function(u){
+      out[i] = {url: u, name: String(f.name||'').replace(/\.[^.]+$/,'').slice(0,40)};
       left--; if(!left) cb(out);
-    };
-    fr.readAsDataURL(f);
+    });
   });
 }
 var dragDepth = 0;
