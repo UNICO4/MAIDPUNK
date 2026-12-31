@@ -14,7 +14,7 @@
     "copy": "© MAIDPUNK / DESIGN · MAKE · PLAY"
   },
   "opts": {
-    "homeAccent": false
+    "homeAccent": true
   },
   "sections": [
     {
@@ -155,14 +155,15 @@
           "cn": "3D 打印",
           "en": "3D PRINT",
           "note": "概念配图",
-          "cover": "assets/m-fdm.jpg",
+          "cover": "assets/up-20270101-051639-po68.jpg",
           "alt": "FDM 层纹概念配图",
           "strip": [],
           "kind": "page",
           "route": "#/3d-print",
           "desc": "",
           "tags": "",
-          "slides": []
+          "slides": [],
+          "tone": "#2b2422"
         },
         {
           "num": "03",
@@ -236,11 +237,11 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/m-fdm.jpg",
+          "cover": "assets/up-20270101-051639-po68.jpg",
           "alt": "FDM 层纹结 概念配图",
           "kicker": "MAIDPUNK <i>/</i> 3D PRINT",
-          "h2": "物件与打印实验",
-          "desc": "探索形态、层纹与材料的可能性。",
+          "h2": "复古未来风游戏主机",
+          "desc": "灵感来源于苹果麦金塔\\索尼PS\\任天堂NES",
           "cta": "btn",
           "ctaText": "概念配图",
           "ctaTone": "yellow",
@@ -251,10 +252,15 @@
           "tags": "#3D打印",
           "slides": [
             {
-              "src": "assets/m-fdm.jpg",
-              "label": "概念配图"
+              "src": "assets/up-20270101-053009-0u8f.jpg",
+              "label": "外形"
+            },
+            {
+              "src": "assets/up-20270101-052103-rbk1.jpg",
+              "label": "爆炸拆解图"
             }
-          ]
+          ],
+          "fit": "cover"
         }
       ]
     },
@@ -355,12 +361,12 @@
         {
           "id": "file-03",
           "no": "FILE 03",
-          "cover": "assets/lingdong.jpg",
+          "cover": "assets/up-20270101-051022-odkm.jpg",
           "alt": "2024 羚动之夜音乐节视觉全案 KV",
           "title": "2024 羚动之夜音乐节视觉全案 KV",
           "poster": true,
-          "fit": "contain",
-          "tagText": "站酷原作",
+          "fit": "cover",
+          "tagText": "跳转至站酷查看",
           "kind": "link",
           "href": "https://www.zcool.com.cn/work/ZNzA4MDUzODg=.html",
           "slides": [],
@@ -452,7 +458,7 @@
           "stage": "composition",
           "no": "04",
           "title": "构图张力与色彩的情绪表达",
-          "cover": "assets/composition.jpg",
+          "cover": "assets/up-20270101-045713-ju4e.png",
           "alt": "构图张力与色彩的情绪表达",
           "kind": "gallery",
           "sub": "PAINTING",
@@ -461,6 +467,10 @@
             {
               "src": "assets/composition.jpg",
               "label": "全幅"
+            },
+            {
+              "src": "assets/up-20270101-045730-xvec.png",
+              "label": ""
             }
           ],
           "tone": "#2C2F39"
