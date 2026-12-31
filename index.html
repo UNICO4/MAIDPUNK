@@ -1611,7 +1611,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   R.flowBlock = flowBlock;
 
   R['home-flow'] = function (sec) {
-    var model = sec._model;
+    var model = sec._model || R._model || {sections: []};
     var limit = sec.limit || 12;
     var list = (sec.mode === 'manual') ? (sec.items || []) : autoFlowItems(model, limit);
     return flowBlock(list);
@@ -1642,6 +1642,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   R.SLOTS = ['badge', 'h1', 'sub', 'desc', 'top1', 'top2', 'foot1', 'noteWork', 'noteLab', 'ctitle', 'cp', 'copy'];
 
   R.exportSite = function (tpl, model) {
+    R._model = model;   // 只挂在渲染器上，不写进内容模型（写入会造成循环引用）
     var html = tpl;
     (model.sections || []).forEach(function (sec) {
       var begin = '<!--MP:s:' + sec.id + '-->';
@@ -1653,7 +1654,6 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
         html = html.slice(0, a) + region(sec.id, R.pageRegion(sec)) + html.slice(b + end.length);
       } else {
         var fn = R[sec.id];
-        if (sec.page === 'home') sec._model = model;
         html = html.slice(0, a + begin.length) + (fn ? fn(sec) : '') + html.slice(b);
       }
     });
