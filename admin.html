@@ -122,6 +122,9 @@ fieldset.drop-hover{outline:2px dashed rgba(255,203,0,.55);outline-offset:6px;bo
 .gd-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .gd-tools .btn{height:26px;padding:0 10px;font:600 10px/1 var(--mono);letter-spacing:.08em}
 .gd-tools .btn:hover{border-color:var(--yellow);color:var(--yellow);background:#1F1F24}
+.gd-tools .btn--preview{margin-left:6px;border-color:#3A3A42;color:var(--yellow)}
+.gd-tools .btn .tg{display:inline-block;margin-left:5px;font:400 9px/1 var(--mono);color:#6C6A66;letter-spacing:.02em;text-transform:none}
+.gd-tools .btn:hover .tg{color:#A8A49B}
 .gdm[hidden]{display:none}
 .gdm{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(6,6,8,.84)}
 .gdm-box{position:relative;width:100%;max-width:560px;max-height:82vh;overflow:auto;background:#101012;border:1px solid var(--line);padding:28px 30px 26px}
@@ -1025,12 +1028,12 @@ function slidesBlock(it){
 }
 /* 浮窗说明：白名单片段快捷插入 + 浮窗预览 */
 var GDSNIPS = [
-  ['BR', '<br>'],
-  ['A', '<a href="https://" target="_blank" rel="noopener noreferrer">文字</a>'],
-  ['B', '<b></b>'],
-  ['I', '<i></i>'],
-  ['STRONG', '<strong></strong>'],
-  ['EM', '<em></em>']
+  ['换行', 'br', '<br>', '另起一行，等于按一次回车'],
+  ['链接', 'a', '<a href="https://" target="_blank" rel="noopener noreferrer">文字</a>', '插入可点击网址：把 https:// 换成你的链接，把“文字”换成要显示的字'],
+  ['加粗', 'b', '<b></b>', '字变粗；光标会停在中间，直接打字即可'],
+  ['斜体', 'i', '<i></i>', '字变斜；光标在中间直接打字'],
+  ['重点', 'strong', '<strong></strong>', '外观和加粗一样，但语义上表示“重点”，搜索和读屏更友好'],
+  ['强调', 'em', '<em></em>', '外观和斜体一样，但语义上表示语气强调']
 ];
 function insertSnippet(ta, snippet){
   if(!ta) return;
@@ -1044,11 +1047,11 @@ function gdescField(it){
   var h = '<div class="fld"><label>浮窗说明 <span style="font:400 10px/1 var(--mono);color:#6C6A66;letter-spacing:.06em">支持 &lt;br&gt; &lt;a&gt; &lt;b&gt; &lt;i&gt; &lt;strong&gt; &lt;em&gt;</span></label>' +
     '<div class="gd-tools">';
   GDSNIPS.forEach(function(x){
-    h += '<button type="button" class="btn btn--sm" data-op="gdsnip" data-snip="' + esc(x[1]) + '">' + x[0] + '</button>';
+    h += '<button type="button" class="btn btn--sm" data-op="gdsnip" data-snip="' + esc(x[2]) + '" title="' + esc(x[3]) + '">' + x[0] + '<span class="tg">' + esc(x[1]) + '</span></button>';
   });
-  h += '<button type="button" class="btn btn--sm" data-op="gdpreview">预览浮窗</button></div>' +
+  h += '<button type="button" class="btn btn--sm btn--preview" data-op="gdpreview" title="按实际效果预览该作品的浮窗说明">预览浮窗</button></div>' +
     '<textarea data-k="gdesc" rows="3">' + esc(it.gdesc || '') + '</textarea>' +
-    '<div class="sm">快捷按钮插到光标处，不会覆盖已有文字；点「预览浮窗」看实际效果。</div></div>';
+    '<div class="sm">点按钮 = 往光标处插入对应标签，不会覆盖已有文字；悬停按钮可看用法。「加粗」与「重点」、「斜体」与「强调」外观一样，只是语义不同，用哪个都行。</div></div>';
   return h;
 }
 function openGdPreview(it){
