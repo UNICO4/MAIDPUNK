@@ -440,22 +440,23 @@
       "style": "paint",
       "items": [
         {
-          "fit": "contain",
+          "fit": "cover",
           "stage": "roman",
           "no": "01",
-          "title": "ROMAN",
-          "cover": "assets/roman.jpg",
+          "title": "MAIDPUNK 初号机",
+          "cover": "assets/up-20270101-161233-djz8.jpg",
           "alt": "ROMAN",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/roman.jpg",
-              "label": "全幅"
+              "src": "assets/up-20270101-161506-uhqu.jpg",
+              "label": ""
             }
           ],
-          "tone": "#21252A"
+          "tone": "#21252A",
+          "gdesc": "画了一天，用procreate画的"
         },
         {
           "fit": "contain",
