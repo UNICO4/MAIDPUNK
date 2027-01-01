@@ -463,15 +463,15 @@
           "stage": "adventure",
           "no": "03",
           "title": "出门探险要换上新衣服",
-          "cover": "assets/adventure.jpg",
-          "alt": "出门探险要换上新衣服",
+          "cover": "assets/up-20270101-161707-b2n1.png",
+          "alt": "威尼斯水怪在看电视里的威尼斯水怪 [2018] ",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/adventure.jpg",
-              "label": "全幅"
+              "src": "assets/up-20270101-161723-dl5j.png",
+              "label": ""
             }
           ],
           "tone": "#293334"
@@ -480,19 +480,15 @@
           "fit": "contain",
           "stage": "composition",
           "no": "04",
-          "title": "构图张力与色彩的情绪表达",
-          "cover": "assets/up-20270101-154304-8tfq.jpg",
+          "title": "SCP看多了 [2021] ",
+          "cover": "assets/up-20270101-161838-9ago.jpg",
           "alt": "构图张力与色彩的情绪表达",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/composition.jpg",
-              "label": "全幅"
-            },
-            {
-              "src": "assets/up-20270101-045730-xvec.png",
+              "src": "assets/up-20270101-161827-9b4j.jpg",
               "label": ""
             }
           ],
@@ -502,8 +498,8 @@
           "fit": "contain",
           "stage": "krusty",
           "no": "02",
-          "title": "海绵宝宝：蟹堡王",
-          "cover": "assets/krusty.jpg",
+          "title": "纯粹的艺术作品 [2021] ",
+          "cover": "assets/up-20270101-162037-asdd.jpg",
           "alt": "海绵宝宝：蟹堡王",
           "kind": "gallery",
           "sub": "PAINTING",
