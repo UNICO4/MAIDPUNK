@@ -638,23 +638,37 @@
         {
           "id": "file-04",
           "no": "FILE 04",
-          "sub": "奇异厨房 · 2025",
-          "title": "黑暗料理",
-          "cover": "assets/m-heian.jpg",
+          "sub": "重庆 · 2025",
+          "title": "10月的重庆",
+          "cover": "assets/up-20270101-165322-lu2f.jpg",
           "alt": "黑暗料理",
           "kind": "gallery",
           "gdesc": "乍看只是一盘红油和辣椒。再看一眼，盘子中央有张猴脸，正从辣椒堆里望出来。",
           "tags": "#摄影 #奇异厨房",
           "slides": [
             {
-              "src": "assets/heian-detail.jpg",
-              "thumb": "assets/heian-thumb1.jpg",
-              "label": "主图"
+              "src": "assets/up-20270101-165335-3cyy.jpg",
+              "label": ""
             },
             {
-              "src": "assets/heian-detail.jpg",
-              "thumb": "assets/heian-thumb2.jpg",
-              "label": "局部"
+              "src": "assets/up-20270101-165345-3zri.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-165351-z6f3.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-165445-8l9i.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-165355-1e0w.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-165359-185z.jpg",
+              "label": ""
             }
           ],
           "tone": "#32251D"
