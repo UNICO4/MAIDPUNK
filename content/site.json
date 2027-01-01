@@ -506,8 +506,8 @@
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/krusty.jpg",
-              "label": "全幅"
+              "src": "assets/up-20270101-162514-glw9.jpg",
+              "label": ""
             }
           ],
           "tone": "#273232"
@@ -516,16 +516,16 @@
           "fit": "contain",
           "stage": "archie",
           "no": "05",
-          "title": "Archie and Friends 16",
-          "cover": "assets/archie.jpg",
+          "title": "未来废土 [2021] ",
+          "cover": "assets/up-20270101-162357-mzj2.jpg",
           "alt": "Archie and Friends 16",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/archie.jpg",
-              "label": "全幅"
+              "src": "assets/up-20270101-162454-n8v2.jpg",
+              "label": ""
             }
           ],
           "tone": "#2D261D"
