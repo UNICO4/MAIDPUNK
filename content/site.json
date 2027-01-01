@@ -546,7 +546,25 @@
               "label": ""
             }
           ],
-          "tone": "#2D261D"
+          "tone": "#19242a"
+        },
+        {
+          "fit": "contain",
+          "stage": "roman",
+          "no": "05",
+          "title": "氛围感 [2022] ",
+          "cover": "assets/up-20270101-163101-4zkn.jpg",
+          "alt": "Archie and Friends 16",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/up-20270101-163119-o6fq.jpg",
+              "label": ""
+            }
+          ],
+          "tone": "#1a1f2e"
         }
       ]
     },
