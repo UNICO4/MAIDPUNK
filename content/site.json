@@ -155,7 +155,7 @@
           "cn": "3D 打印",
           "en": "3D PRINT",
           "note": "概念配图",
-          "cover": "assets/m-fdm.jpg",
+          "cover": "assets/up-20270101-144734-upq2.jpg",
           "alt": "FDM 层纹概念配图",
           "strip": [],
           "kind": "page",
@@ -274,22 +274,7 @@
       "eyebrow": "作品卡",
       "meta": "{n} FILES",
       "style": "file",
-      "items": [
-        {
-          "no": "FILE",
-          "fit": "cover",
-          "tone": "",
-          "meta": "",
-          "cover": "",
-          "alt": "",
-          "title": "新作品",
-          "poster": false,
-          "kind": "gallery",
-          "gdesc": "",
-          "tags": "",
-          "slides": []
-        }
-      ]
+      "items": []
     },
     {
       "id": "pg-visual-banners",
@@ -323,12 +308,16 @@
               "label": "黑底黄标"
             },
             {
+              "src": "assets/panel-yellow.png",
+              "label": "黄底黑标"
+            },
+            {
               "src": "assets/panel-blue.png",
               "label": "蓝底白标"
             },
             {
-              "src": "assets/panel-yellow.png",
-              "label": "黄底黑标"
+              "src": "assets/up-20270101-141108-6zs5.png",
+              "label": ""
             }
           ]
         }
