@@ -289,7 +289,7 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/brand-triptych.png",
+          "cover": "assets/up-20270101-152634-q79w.jpg",
           "alt": "灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标",
           "kicker": "MAIDPUNK <i>/</i> BRAND STUDY",
           "h2": "灵感闪存计划",
@@ -339,22 +339,35 @@
           "id": "file-01",
           "no": "FILE 01",
           "meta": "2024 · Blender",
-          "cover": "assets/kitchen.jpg",
+          "cover": "assets/up-20270101-152754-x8yk.jpg",
           "alt": "奇异厨房系列",
           "title": "奇异厨房系列",
           "poster": false,
-          "kind": "page",
+          "kind": "gallery",
           "route": "#/visual-design?f=file-01",
-          "slides": [],
+          "slides": [
+            {
+              "src": "assets/up-20270101-153010-6t88.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-152917-x2tq.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-152720-q9ur.jpg",
+              "label": ""
+            }
+          ],
           "tone": "#332319"
         },
         {
           "id": "file-02",
           "no": "FILE 02",
           "meta": "Cinema 4D + Octane",
-          "cover": "assets/m-fuji.jpg",
+          "cover": "assets/up-20270101-152503-irpn.png",
           "alt": "富士山车神",
-          "title": "富士山车神",
+          "title": "法拉利",
           "poster": false,
           "kind": "page",
           "route": "#/visual-design?f=file-02",
