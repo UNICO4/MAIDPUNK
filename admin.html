@@ -699,6 +699,7 @@ function drawRail(){
       colLabel(k) + '<i>' + (nb + nc) + '</i></a>';
   });
   h += '<h6>站点文案</h6><a data-sec="__text"' + (!state.merged && state.sec==='__text'?' on':'') + '>首屏与页脚文案</a>';
+  h += '<h6>云端同步</h6><a data-sec="__cloud"' + (!state.merged && state.sec==='__cloud'?' on':'') + '>GitHub 仓库与令牌</a>';
   $('rail').innerHTML = h;
 }
 
@@ -751,6 +752,14 @@ function drawListCol(){
   $('listFoot').innerHTML = '';
 }
 function drawList(){
+  if(state.sec === '__cloud'){
+    var cc = cloudCfg();
+    $('listTitle').textContent = '云端同步';
+    $('listMeta').textContent = cc.owner && cc.repo ? (cc.owner + '/' + cc.repo) : '还没配置';
+    $('listBody').innerHTML = '<div class="empty">账号、仓库、分支、文件路径和 token 都在右侧表单里改；看板右上角的三个按钮负责实际收发。</div>';
+    $('listFoot').innerHTML = '';
+    return;
+  }
   if(state.sec === '__text'){ $('listTitle').textContent = '站点文案'; $('listMeta').textContent = '12 处'; $('listBody').innerHTML = '<div class="empty">文案在右侧表单里直接改。</div>'; $('listFoot').innerHTML = ''; return; }
   if(state.merged){ drawListCol(); return; }
   var s = secById(state.sec);
@@ -1171,6 +1180,7 @@ function groupHeadBlock(s){
 }
 
 function drawForm(){
+  if(state.sec === '__cloud'){ drawCloud(); return; }
   var s = secById(state.sec);
   if(!s){ drawText(); return; }
   var T = s.type, it = s.items[state.idx], h = '';
@@ -1264,6 +1274,39 @@ function drawForm(){
   $('form').innerHTML = h;
 }
 
+/* ---------------- 云端同步 ---------------- */
+function drawCloud(){
+  var c = cloudCfg();
+  var hasTok = !!String(c.token || '').trim();
+  var tokTail = hasTok ? ('已填写 · 尾号 ' + String(c.token).trim().slice(-4)) : '还没填';
+  var where = (c.owner && c.repo) ? (c.owner + '/' + c.repo + ' · ' + (c.branch || 'main')) : '还没配置';
+  var h = '<div class="fhead"><h2>云端同步</h2><span class="tt">GITHUB / CONTENT</span></div>' +
+    '<div class="hint">内容存在你自己仓库的 <code>' + esc(c.path) + '</code> 里，网页启动时读这份 JSON。保存后托管平台会自动重新部署，官网约 1 分钟后变成新的。</div>';
+  h += '<fieldset><legend>仓库与权限</legend>' +
+    '<div class="hint" style="margin:0 0 10px">这块只存你本机浏览器里，不会写进网页。</div>' +
+    '<div class="grid2">' +
+      '<div class="fld"><label>GitHub 账号</label><input type="text" data-c="owner" value="' + esc(c.owner) + '" placeholder="你的用户名"></div>' +
+      '<div class="fld"><label>仓库名</label><input type="text" data-c="repo" value="' + esc(c.repo) + '" placeholder="my-portfolio"></div>' +
+    '</div>' +
+    '<div class="grid2">' +
+      '<div class="fld"><label>分支</label><input type="text" data-c="branch" value="' + esc(c.branch) + '"></div>' +
+      '<div class="fld"><label>内容文件路径</label><input type="text" data-c="path" value="' + esc(c.path) + '"></div>' +
+    '</div>' +
+    '<div class="fld"><label>访问 token</label><input type="password" data-c="token" value="' + esc(c.token) + '"><div class="sm">生成入口：<b>github.com/settings/personal-access-tokens/new</b> → 仓库只勾 MAIDPUNK → 权限 <b>Contents: Read and write</b> → 生成后复制 github_pat_ 那串粘到这里。token 只存你本机浏览器，不会进网页。</div></div>' +
+    '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-c="auto"' + (c.auto ? ' checked' : '') + '> 改完自动保存到云端（1.5 秒防抖）</label></div>' +
+    '</fieldset>';
+  h += '<fieldset><legend>当前状态</legend>' +
+    '<div class="sm" style="line-height:2">' +
+      '账号 / 仓库　<b style="color:#C8C5BE">' + esc(where) + '</b><br>' +
+      '内容文件　<b style="color:#C8C5BE">' + esc(c.path) + '</b><br>' +
+      '访问 token　<b style="color:#C8C5BE">' + esc(tokTail) + '</b><br>' +
+      '自动保存　<b style="color:#C8C5BE">' + (c.auto ? '开着' : '关着') + '</b>' +
+    '</div>' +
+    '<div class="sm" style="margin-top:10px">真正收发内容用右上角工具条：<b style="color:#C8C5BE">保存到云端</b>（写进仓库）、<b style="color:#C8C5BE">从云端拉取</b>（读回仓库版本）、<b style="color:#C8C5BE">图片搬进仓库</b>（把内嵌图片迁到 assets/）。</div>' +
+    '</fieldset>';
+  $('form').innerHTML = h;
+}
+
 /* ---------------- 站点文案 ---------------- */
 var TEXT_FIELDS = [
   ['badge', '首屏角标'], ['h1', '首屏大标题'], ['sub', '首屏副标题'], ['desc', '首屏说明'],
@@ -1278,21 +1321,6 @@ function drawText(){
   $('listFoot').innerHTML = '';
   var h = '<div class="fhead"><h2>站点文案</h2><span class="tt">COPY / 12</span></div><div class="hint">这些是首页首屏、区块小注、联系区与页脚的固定文字。</div>';
   var opt = (store.opts || {}).homeAccent ? true : false;
-  var c = cloudCfg();
-  h += '<fieldset><legend>云端同步 · GitHub</legend>' +
-    '<div class="hint" style="margin:0 0 10px">填一次就好（存在本机浏览器里）。保存后内容会写进仓库的 <code>' + esc(c.path) + '</code>，你的托管平台会自动重新部署，官网约 1 分钟后变成新的。</div>' +
-    '<div class="grid2">' +
-      '<div class="fld"><label>GitHub 账号</label><input type="text" data-c="owner" value="' + esc(c.owner) + '" placeholder="你的用户名"></div>' +
-      '<div class="fld"><label>仓库名</label><input type="text" data-c="repo" value="' + esc(c.repo) + '" placeholder="my-portfolio"></div>' +
-    '</div>' +
-    '<div class="grid2">' +
-      '<div class="fld"><label>分支</label><input type="text" data-c="branch" value="' + esc(c.branch) + '"></div>' +
-      '<div class="fld"><label>内容文件路径</label><input type="text" data-c="path" value="' + esc(c.path) + '"></div>' +
-    '</div>' +
-    '<div class="fld"><label>访问 token</label><input type="password" data-c="token" value="' + esc(c.token) + '"><div class="sm">生成入口：<b>github.com/settings/personal-access-tokens/new</b> → 仓库只勾 MAIDPUNK → 权限 <b>Contents: Read and write</b> → 生成后复制 github_pat_ 那串粘到这里。token 只存你本机浏览器，不会进网页。</div></div>' +
-    '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-c="auto"' + (c.auto ? ' checked' : '') + '> 改完自动保存到云端（1.5 秒防抖）</label></div>' +
-    '<div class="sm">保存到云端 / 从云端拉取 / 图片搬进仓库 —— 都在右上角工具条。</div>' +
-    '</fieldset>';
   h += '<fieldset><legend>首页 · 栏目索引卡</legend>' +
     '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-o="homeAccent"' + (opt?' checked':'') + '> 开启品牌色点缀（06 小游戏 蓝色）</label>' +
     '<div class="sm">关掉时六张卡都是深色底，只有真正进入某个栏目、或鼠标移到卡上，才会亮起它的板块色 —— 不会让人误以为已经进了那个模块。</div></div>' +
@@ -1527,7 +1555,7 @@ function pvStyle(){
   return PV.css;
 }
 function pvDoc(){
-  if(state.sec === '__text') return {full: MPRender.exportSite(TPL, store), title:'首页（整页）'};
+  if(state.sec === '__text' || state.sec === '__cloud') return {full: MPRender.exportSite(TPL, store), title:'首页（整页）'};
   var sec = secById(state.sec);
   if(!sec) return {html:'<div style="padding:60px 0;color:#6C6A66">先选一个组。</div>', title:'实时预览'};
   if(state.merged){
