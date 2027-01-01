@@ -23,7 +23,7 @@
       "type": "feat",
       "items": [
         {
-          "cover": "assets/feat-kitchen.jpg",
+          "cover": "assets/up-20270101-160207-kx5k.jpg",
           "alt": "奇异厨房系列 主视觉",
           "kicker": "01/数字艺术",
           "num": "#01",
@@ -31,7 +31,7 @@
           "pill": "SELECTED FILE/数字艺术",
           "meta": "2024 · Blender",
           "kind": "page",
-          "route": "#/visual-design?f=file-01",
+          "route": "#/visual-design",
           "desc": "",
           "tags": "",
           "slides": []
@@ -339,14 +339,28 @@
           "id": "file-01",
           "no": "FILE 01",
           "meta": "2024 · Blender",
-          "cover": "assets/kitchen.jpg",
+          "cover": "assets/up-20270101-160234-esl1.jpg",
           "alt": "奇异厨房系列",
           "title": "奇异厨房系列",
           "poster": false,
           "kind": "gallery",
           "route": "#/visual-design?f=file-01",
-          "slides": [],
-          "tone": "#332319"
+          "slides": [
+            {
+              "src": "assets/up-20270101-160252-8axk.jpg",
+              "label": "美味虫虫堡"
+            },
+            {
+              "src": "assets/up-20270101-160524-yysp.jpg",
+              "label": "抹茶爆浆蛙卵椰汁"
+            },
+            {
+              "src": "assets/up-20270101-160534-8vmc.jpg",
+              "label": "奇异厨房系列"
+            }
+          ],
+          "tone": "#332319",
+          "gdesc": "来自于2023年对于未来AI时代厨房的思考，如果机器人厨师只考虑营养，而无法共情人类的食物审美，那会是什么样的奇特体验？"
         },
         {
           "id": "file-02",
@@ -422,24 +436,6 @@
         },
         {
           "fit": "contain",
-          "stage": "krusty",
-          "no": "02",
-          "title": "海绵宝宝：蟹堡王",
-          "cover": "assets/krusty.jpg",
-          "alt": "海绵宝宝：蟹堡王",
-          "kind": "gallery",
-          "sub": "PAINTING",
-          "tags": "#绘画",
-          "slides": [
-            {
-              "src": "assets/krusty.jpg",
-              "label": "全幅"
-            }
-          ],
-          "tone": "#273232"
-        },
-        {
-          "fit": "contain",
           "stage": "adventure",
           "no": "03",
           "title": "出门探险要换上新衣服",
@@ -477,6 +473,24 @@
             }
           ],
           "tone": "#2C2F39"
+        },
+        {
+          "fit": "contain",
+          "stage": "krusty",
+          "no": "02",
+          "title": "海绵宝宝：蟹堡王",
+          "cover": "assets/krusty.jpg",
+          "alt": "海绵宝宝：蟹堡王",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/krusty.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#273232"
         },
         {
           "fit": "contain",
