@@ -529,6 +529,24 @@
             }
           ],
           "tone": "#2D261D"
+        },
+        {
+          "fit": "contain",
+          "stage": "roman",
+          "no": "05",
+          "title": "早在GTA6前我就已经画了GTA [2022] ",
+          "cover": "assets/up-20270101-162737-o1il.jpg",
+          "alt": "Archie and Friends 16",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/up-20270101-162454-n8v2.jpg",
+              "label": ""
+            }
+          ],
+          "tone": "#2D261D"
         }
       ]
     },
