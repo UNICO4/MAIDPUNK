@@ -1210,7 +1210,8 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     if(!SLIDES.length) return;
     lastFocus = card;
     modalTitle.textContent = card.getAttribute('data-title') || '';
-    modalDesc.textContent = card.getAttribute('data-desc') || '';
+    var _gd = card.getAttribute('data-desc') || '';
+    modalDesc.innerHTML = _gd ? (window.safeRenderGdesc ? window.safeRenderGdesc(_gd) : _gd) : '';
     modalTags.textContent = card.getAttribute('data-tags') || '';
     modalSub.textContent = card.getAttribute('data-sub') || '';
     if(modalKicker) modalKicker.textContent = card.getAttribute('data-kicker') || '图集';
@@ -1356,10 +1357,57 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     }).join('') + '</template>\n';
   }
 
+  /* ---------- 浮窗说明（gdesc）安全渲染 ----------
+     白名单只有 br / a / b / i / strong / em；其余标签一律降级成纯文本，
+     去掉所有 on* 事件属性，a 强制 target=_blank + rel=noopener noreferrer。 */
+  var GD_TAGS = {br:1, a:1, b:1, i:1, strong:1, em:1};
+  function escAttrHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function safeRenderGdesc(raw){
+    if(raw === null || raw === undefined || raw === '') return '';
+    var src = String(raw);
+    if(typeof DOMParser === 'undefined'){
+      return src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    var doc = new DOMParser().parseFromString(src, 'text/html');
+    function clean(node){
+      var kids = Array.prototype.slice.call(node.childNodes);
+      for(var i=0;i<kids.length;i++){
+        var n = kids[i];
+        if(n.nodeType !== 1) continue;
+        var tag = n.tagName.toLowerCase();
+        if(!GD_TAGS[tag]){
+          var t = doc.createTextNode(n.textContent || '');
+          n.parentNode.replaceChild(t, n);
+          continue;
+        }
+        var attrs = Array.prototype.slice.call(n.attributes);
+        for(var j=0;j<attrs.length;j++){
+          var nm = attrs[j].name.toLowerCase();
+          if(nm.indexOf('on') === 0) n.removeAttribute(attrs[j].name);
+        }
+        if(tag === 'a'){
+          var href = n.getAttribute('href') || '';
+          var low = href.replace(/[\u0000-\u0020]/g, '').toLowerCase();
+          if(!href || low.indexOf('javascript:') === 0 || low.indexOf('data:') === 0 || low.indexOf('vbscript:') === 0){
+            n.removeAttribute('href');
+          }
+          n.setAttribute('target', '_blank');
+          n.setAttribute('rel', 'noopener noreferrer');
+        }
+        clean(n);
+      }
+    }
+    clean(doc.body);
+    return doc.body.innerHTML;
+  }
+
   function galleryAttrs(item) {
     var out = ' data-kind="gallery" data-title="' + (item.title || '') + '"';
     if (item.sub) out += ' data-sub="' + item.sub + '"';
-    if (item.gdesc) out += ' data-desc="' + item.gdesc + '"';
+    if (item.gdesc) out += ' data-desc="' + escAttrHtml(safeRenderGdesc(item.gdesc)) + '"';
     if (item.tags) out += ' data-tags="' + item.tags + '"';
     return out;
   }
@@ -1675,6 +1723,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   };
 
   R.TYPES = R;
+  root.safeRenderGdesc = safeRenderGdesc;
   root.MPRender = R;
   if (typeof module !== 'undefined' && module.exports) module.exports = R;
 })(typeof window !== 'undefined' ? window : this);
