@@ -698,8 +698,8 @@ function drawRail(){
     h += '<a data-col="' + k + '" class="' + (state.merged && state.key===k ? 'on' : '') + '">' +
       colLabel(k) + '<i>' + (nb + nc) + '</i></a>';
   });
-  h += '<h6>站点文案</h6><a data-sec="__text"' + (!state.merged && state.sec==='__text'?' on':'') + '>首屏与页脚文案</a>';
-  h += '<h6>云端同步</h6><a data-sec="__cloud"' + (!state.merged && state.sec==='__cloud'?' on':'') + '>GitHub 仓库与令牌</a>';
+  h += '<h6>站点文案</h6><a data-sec="__text" class="' + (!state.merged && state.sec==='__text'?'on':'') + '">首屏与页脚文案</a>';
+  h += '<h6>云端同步</h6><a data-sec="__cloud" class="' + (!state.merged && state.sec==='__cloud'?'on':'') + '">GitHub 仓库与令牌</a>';
   $('rail').innerHTML = h;
 }
 
