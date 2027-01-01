@@ -105,7 +105,7 @@
       "items": [
         {
           "tag": "02 / ARCHIVE",
-          "cover": "assets/m-fuji.jpg",
+          "cover": "assets/up-20270101-160934-4bv7.jpg",
           "alt": "富士山车神",
           "left": "02/数字艺术",
           "right": "Cinema 4D + Octane",
@@ -114,11 +114,12 @@
           "route": "#/visual-design?f=file-02",
           "desc": "",
           "tags": "",
-          "slides": []
+          "slides": [],
+          "tone": "#231f13"
         },
         {
           "tag": "03 / ARCHIVE",
-          "cover": "assets/m-tianyuan.jpg",
+          "cover": "assets/up-20270101-161233-djz8.jpg",
           "alt": "田园写真",
           "left": "03/摄影",
           "right": "乡坝头 · 2025",
@@ -127,11 +128,12 @@
           "route": "#/photography?f=file-03",
           "desc": "",
           "tags": "",
-          "slides": []
+          "slides": [],
+          "tone": "#202339"
         },
         {
           "tag": "04 / ARCHIVE",
-          "cover": "assets/m-heian.jpg",
+          "cover": "assets/up-20270101-170309-javw.jpg",
           "alt": "黑暗料理",
           "left": "04/摄影",
           "right": "奇异厨房 · 2025",
@@ -623,14 +625,24 @@
           "tags": "#摄影 #暮色",
           "slides": [
             {
-              "src": "assets/tianyuan-detail.jpg",
-              "thumb": "assets/tianyuan-thumb1.jpg",
-              "label": "主图"
+              "src": "assets/up-20270101-165935-g0un.jpg",
+              "label": ""
             },
             {
-              "src": "assets/tianyuan-detail.jpg",
-              "thumb": "assets/tianyuan-thumb2.jpg",
-              "label": "局部"
+              "src": "assets/up-20270101-165943-nsvi.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-170008-5zvk.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-170010-o61i.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-165953-ddea.jpg",
+              "label": ""
             }
           ],
           "tone": "#21242C"
