@@ -158,8 +158,11 @@ fieldset.drop-hover{outline:2px dashed rgba(255,203,0,.55);outline-offset:6px;bo
 .bar [data-op="cloudpush"]{min-width:147px;justify-content:center}
 .expmenu{position:relative}
 .expmenu .cv{font-size:9px;opacity:.85;margin-left:3px}
-.expmenu-pop{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:188px;background:#151519;border:1px solid #3A3A42;padding:5px;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.expmenu-pop{display:none;position:absolute;right:0;top:100%;margin-top:6px;min-width:188px;background:#151519;border:1px solid #3A3A42;padding:5px;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .expmenu:hover .expmenu-pop,.expmenu:focus-within .expmenu-pop{display:block}
+.expmenu-pop::before{content:"";position:absolute;left:0;right:0;top:-8px;height:9px;background:transparent}
+.expmenu::after{content:"";position:absolute;left:0;right:0;top:100%;height:7px}
+.expmenu:hover{z-index:31}
 .expmenu-pop button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#D8D5CC;font-size:12.5px;padding:9px 10px;cursor:pointer;letter-spacing:.02em}
 .expmenu-pop button:hover{background:#221F0E;color:var(--yellow)}
 </style>
