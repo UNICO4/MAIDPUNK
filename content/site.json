@@ -155,7 +155,7 @@
           "cn": "3D 打印",
           "en": "3D PRINT",
           "note": "概念配图",
-          "cover": "assets/up-20270101-144734-upq2.jpg",
+          "cover": "assets/m-fdm.jpg",
           "alt": "FDM 层纹概念配图",
           "strip": [],
           "kind": "page",
@@ -236,7 +236,7 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270101-051639-po68.jpg",
+          "cover": "assets/up-20270101-151535-lpng.jpg",
           "alt": "FDM 层纹结 概念配图",
           "kicker": "MAIDPUNK <i>/</i> 3D PRINT",
           "h2": "复古未来风游戏主机",
@@ -257,6 +257,14 @@
             {
               "src": "assets/up-20270101-052103-rbk1.jpg",
               "label": "爆炸拆解图"
+            },
+            {
+              "src": "assets/up-20270101-151600-ive7.jpg",
+              "label": ""
+            },
+            {
+              "src": "assets/up-20270101-151615-teu4.jpg",
+              "label": ""
             }
           ],
           "fit": "cover"
