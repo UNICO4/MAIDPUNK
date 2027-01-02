@@ -700,13 +700,13 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270102-164322-6oiw.jpg",
+          "cover": "assets/up-20270102-165221-x7hi.jpg",
           "alt": "充电小队",
           "kicker": "PLAY LAB <i>/</i> TOOL 01",
-          "h2": "日期进度条动态壁纸",
-          "desc": "查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。",
+          "h2": "动态壁纸",
+          "desc": "日期的可视化动态壁纸<br>天气/月份/节气/星期",
           "cta": "btn",
-          "ctaText": "打开电量看板",
+          "ctaText": "查看详情",
           "ctaTone": "blue",
           "kind": "link",
           "href": "https://bcnvymi4ywp8.doubao.link/app/app_17n0d4mxhys",
