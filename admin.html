@@ -817,7 +817,14 @@ function drawList(){
     var ig2 = imgCfg();
     $('listTitle').textContent = '图床加速';
     $('listMeta').textContent = ig2.on ? 'CDN 开' : 'CDN 关';
-    $('listBody').innerHTML = '<div class="empty">图还是存在仓库 <code>assets/</code> 里，只是网页读图时换个更快的域名。右边可以开关、改前缀、测速。</div>';
+    $('listBody').innerHTML =
+      '<div class="stat"><div><b>' + imgCount() + '</b><span>图片数量</span></div>' +
+      '<div><b>开</b><span>懒加载</span></div></div>' +
+      '<div class="sm" style="line-height:1.9">当前线路　<b style="color:#C8C5BE">' +
+        (ig2.on ? 'CDN 前缀' : '直连 GitHub Pages') + '</b><br>' +
+      '加速主力　<b style="color:#C8C5BE">懒加载</b><br>' +
+      '失败兜底　<b style="color:#C8C5BE">自动退回原地址</b></div>' +
+      '<div class="empty" style="margin-top:10px">想试 CDN：右边点一个镜像 → 保存到云端 → 刷新官网看效果；不满意就点回「直连 GitHub Pages」。</div>';
     $('listFoot').innerHTML = '';
     return;
   }
