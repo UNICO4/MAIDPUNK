@@ -14,7 +14,12 @@
     "copy": "© MAIDPUNK / DESIGN · MAKE · PLAY"
   },
   "opts": {
-    "homeAccent": false
+    "homeAccent": false,
+    "visit": {
+      "on": true,
+      "url": "https://vriewgjfyyggntjxumhv.supabase.co/rest/v1/",
+      "key": "sb_publishable_uV9sY01jF_hltMTxN_IBKQ_o5FKaTZm"
+    }
   },
   "sections": [
     {
