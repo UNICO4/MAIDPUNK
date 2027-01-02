@@ -1152,11 +1152,13 @@ var VISIT_SQL = "-- 在 Supabase 的 SQL Editor 里整段执行一次（执行�
 "create policy vis_ins on public.site_visits for insert to anon, authenticated with check (true);\n" +
 "-- 读取：必须带口令，走这个函数（不要在网页里暴露读权限）\n" +
 "create or replace function public.visits_recent(pass text, lim int default 300)\n" +
-"returns setof public.site_visits language plpgsql security definer set search_path = public as $$\n" +
-"begin\n" +
-"  if pass is null or pass <> 'CHANGE-ME-PASS' then raise exception 'bad pass'; end if;\n" +
+"-- 函数体用单引号包裹（内部单引号写两遍），不用 $$ ，避免复制粘贴途中被编辑器改写\n" +
+"create or replace function public.visits_recent(pass text, lim int default 300)\n" +
+"returns setof public.site_visits language plpgsql security definer set search_path = public as\n" +
+"'begin\n" +
+"  if pass is null or pass <> ''CHANGE-ME-PASS'' then raise exception ''bad pass''; end if;\n" +
 "  return query select * from public.site_visits order by created_at desc limit greatest(1, least(coalesce(lim,300),1000));\n" +
-"end $$;\n" +
+"end';\n" +
 "revoke all on function public.visits_recent(text, int) from public;\n" +
 "grant execute on function public.visits_recent(text, int) to anon, authenticated;";
 
