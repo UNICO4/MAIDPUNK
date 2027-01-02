@@ -1911,6 +1911,9 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 (function(){
   var CFG = window.MP_VISIT || {};
   var seen = {};
+  var t0 = Date.now(), maxScroll = 0, lastPath = location.hash || '#/', left = false;
+  function base(){ return String(CFG.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1\/?$/i, ''); }
+  function hdr(){ return {'Content-Type': 'application/json', 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key}; }
   function sid(){
     try{
       var s = sessionStorage.getItem('mp_sid');
@@ -1918,11 +1921,48 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       return s;
     }catch(e){ return ''; }
   }
+  function vidInfo(){
+    var id = '', nv = 0, vc = 1;
+    try{
+      id = localStorage.getItem('mp_vid') || '';
+      if(!id){ id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('mp_vid', id); nv = 1; }
+      vc = parseInt(localStorage.getItem('mp_vc') || '0', 10) + 1;
+      localStorage.setItem('mp_vc', String(vc));
+    }catch(e){}
+    return {vid: id, nv: nv, vc: vc};
+  }
   function refHost(r){
     try{ return r ? (new URL(r)).hostname : ''; }catch(e){ return ''; }
   }
   function tz(){
     try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; }
+  }
+  /* 从 UA 里解出可读的系统 / 浏览器 / 设备类型，省得看板再解析一遍 */
+  function uaParse(ua){
+    var os = '';
+    var m;
+    if(/Windows NT 10/.test(ua)) os = 'Windows 10/11';
+    else if(/Windows NT 6\.1/.test(ua)) os = 'Windows 7';
+    else if((m = ua.match(/Android ([\d.]+)/))) os = 'Android ' + m[1];
+    else if((m = ua.match(/OS ([\d_]+) like Mac OS X/))) os = 'iOS ' + m[1].replace(/_/g, '.');
+    else if(/Mac OS X/.test(ua)) os = 'macOS';
+    else if(/CrOS/.test(ua)) os = 'ChromeOS';
+    else if(/Linux/.test(ua)) os = 'Linux';
+    var br = '';
+    if((m = ua.match(/Edg\/(\d+)/))) br = 'Edge ' + m[1];
+    else if((m = ua.match(/OPR\/(\d+)/))) br = 'Opera ' + m[1];
+    else if((m = ua.match(/MicroMessenger\/(\d+)/))) br = '微信 ' + m[1];
+    else if((m = ua.match(/Chrome\/(\d+)/))) br = 'Chrome ' + m[1];
+    else if((m = ua.match(/Firefox\/(\d+)/))) br = 'Firefox ' + m[1];
+    else if((m = ua.match(/Version\/(\d+).*Safari/))) br = 'Safari ' + m[1];
+    var dev = /iPad|Tablet/i.test(ua) ? '平板' : (/Mobi|iPhone|Android/i.test(ua) ? '手机' : '桌面');
+    return {os: os, br: br, dev: dev};
+  }
+  function scrollPct(){
+    var h = document.documentElement || {}, b = document.body || {};
+    var max = Math.max(h.scrollHeight || 0, b.scrollHeight || 0) - (window.innerHeight || 0);
+    if(max <= 0) return 100;
+    return Math.min(100, Math.round(((window.pageYOffset || 0) / max) * 100));
   }
   function send(){
     if(!CFG || !CFG.on || !CFG.url || !CFG.key) return;
@@ -1930,35 +1970,54 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     if(seen[path]) return;
     seen[path] = 1;
     try{ if(sessionStorage.getItem('mp_v:' + path)) return; sessionStorage.setItem('mp_v:' + path, '1'); }catch(e){}
+    lastPath = path; t0 = Date.now(); maxScroll = 0; left = false;
+    var ua = navigator.userAgent || '';
+    var p = uaParse(ua), v = vidInfo();
     var body = {
       path: path,
-      title: (document.title || '').slice(0, 120),
+      title: (document.title || '').slice(0, 160),
       ref: (document.referrer || '').slice(0, 300),
       refhost: refHost(document.referrer),
-      ua: (navigator.userAgent || '').slice(0, 300),
+      ua: ua.slice(0, 300),
       lang: navigator.language || '',
+      langs: (navigator.languages || []).join(','),
+      os: p.os, br: p.br, dev: p.dev,
       vw: window.innerWidth || 0, vh: window.innerHeight || 0,
       sw: (window.screen && screen.width) || 0, sh: (window.screen && screen.height) || 0,
       tz: tz(),
+      dpr: window.devicePixelRatio || 1,
+      mem: navigator.deviceMemory || 0,
+      cores: navigator.hardwareConcurrency || 0,
+      net: (navigator.connection && navigator.connection.effectiveType) || '',
+      touch: (navigator.maxTouchPoints || 0) > 0 ? 1 : 0,
+      scheme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light',
+      vid: v.vid, nv: v.nv, vc: v.vc,
       sid: sid()
     };
     try{
-      /* 配置台里可能粘了 Supabase「数据 API」页给的 …/rest/v1/ 整串，
-         这里统一剥成域名再拼，否则会变成 /rest/v1/rest/v1/… → 404 */
-      var BASE = String(CFG.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1\/?$/i, '');
-      fetch(BASE + '/rest/v1/' + (CFG.table || 'site_visits'), {
-        method: 'POST', keepalive: true,
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': CFG.key,
-          'Authorization': 'Bearer ' + CFG.key,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify(body)
+      fetch(base() + '/rest/v1/' + (CFG.table || 'site_visits'), {
+        method: 'POST', keepalive: true, headers: hdr(), body: JSON.stringify(body)
+      }).catch(function(){});
+    }catch(e){}
+  }
+  /* 离开（切后台/关页面）时把停留时长和最大滚动深度补回刚才那条 */
+  function leave(){
+    if(left || !CFG || !CFG.on || !CFG.url || !CFG.key) return;
+    left = true;
+    var dur = Date.now() - t0;
+    if(dur < 1200) return;
+    maxScroll = Math.max(maxScroll, scrollPct());
+    try{
+      fetch(base() + '/rest/v1/rpc/visits_leave', {
+        method: 'POST', keepalive: true, headers: hdr(),
+        body: JSON.stringify({psid: sid(), ppath: lastPath, pdwell: dur, pscroll: maxScroll})
       }).catch(function(){});
     }catch(e){}
   }
   window.MP_VISIT_SET = function(v){ CFG = v || {}; send(); };
+  window.addEventListener('scroll', function(){ maxScroll = Math.max(maxScroll, scrollPct()); }, {passive: true});
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') leave(); });
+  window.addEventListener('pagehide', leave);
   send();
   window.addEventListener('hashchange', function(){ setTimeout(send, 220); });
 })();
