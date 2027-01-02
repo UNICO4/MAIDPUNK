@@ -19,6 +19,10 @@
       "on": true,
       "url": "https://vriewgjfyyggntjxumhv.supabase.co",
       "key": "sb_publishable_uV9sY01jF_hltMTxN_IBKQ_o5FKaTZm"
+    },
+    "img": {
+      "on": true,
+      "base": "jsDelivr 主要镜像之一，多数网络能通"
     }
   },
   "sections": [
@@ -753,7 +757,7 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/lab-games.jpg",
+          "cover": "assets/up-20270102-202232-t2sw.jpg",
           "alt": "色彩泛滥 游戏封面",
           "kicker": "PLAY LAB <i>/</i> GAME 01",
           "h2": "色彩泛滥",
