@@ -14,12 +14,7 @@
     "copy": "© MAIDPUNK / DESIGN · MAKE · PLAY"
   },
   "opts": {
-    "homeAccent": false,
-    "visit": {
-      "on": true,
-      "url": "https://vriewgjfyyggntjxumhv.supabase.co",
-      "key": "sb_publishable_uV9sY01jF_hltMTxN_IBKQ_o5FKaTZm"
-    },
+    "homeAccent": true,
     "img": {
       "on": true,
       "base": "jsDelivr 主要镜像之一，多数网络能通"
@@ -32,7 +27,7 @@
       "type": "feat",
       "items": [
         {
-          "cover": "assets/up-20270101-160207-kx5k.jpg",
+          "cover": "assets/feat-kitchen.jpg",
           "alt": "奇异厨房系列 主视觉",
           "kicker": "01/数字艺术",
           "num": "#01",
@@ -40,7 +35,7 @@
           "pill": "SELECTED FILE/数字艺术",
           "meta": "2024 · Blender",
           "kind": "page",
-          "route": "#/visual-design",
+          "route": "#/visual-design?f=file-01",
           "desc": "",
           "tags": "",
           "slides": []
@@ -114,39 +109,37 @@
       "items": [
         {
           "tag": "02 / ARCHIVE",
-          "cover": "assets/up-20270101-160934-4bv7.jpg",
+          "cover": "assets/m-fuji.jpg",
           "alt": "富士山车神",
           "left": "02/数字艺术",
           "right": "Cinema 4D + Octane",
           "title": "富士山车神",
           "kind": "page",
-          "route": "#/visual-design",
+          "route": "#/visual-design?f=file-02",
           "desc": "",
           "tags": "",
-          "slides": [],
-          "tone": "#231f13"
+          "slides": []
         },
         {
           "tag": "03 / ARCHIVE",
-          "cover": "assets/up-20270101-161233-djz8.jpg",
+          "cover": "assets/m-tianyuan.jpg",
           "alt": "田园写真",
-          "left": "03/绘画",
-          "right": "Procreat · 2025",
-          "title": "初号机",
+          "left": "03/摄影",
+          "right": "乡坝头 · 2025",
+          "title": "田园写真",
           "kind": "page",
           "route": "#/photography?f=file-03",
           "desc": "",
           "tags": "",
-          "slides": [],
-          "tone": "#202339"
+          "slides": []
         },
         {
           "tag": "04 / ARCHIVE",
-          "cover": "assets/up-20270101-170530-bga4.jpg",
+          "cover": "assets/m-heian.jpg",
           "alt": "黑暗料理",
           "left": "04/摄影",
           "right": "奇异厨房 · 2025",
-          "title": "奇异厨房",
+          "title": "黑暗料理",
           "kind": "page",
           "route": "#/photography?f=file-04",
           "desc": "",
@@ -166,14 +159,15 @@
           "cn": "3D 打印",
           "en": "3D PRINT",
           "note": "概念配图",
-          "cover": "assets/up-20270101-144734-upq2.jpg",
+          "cover": "assets/up-20270101-051639-po68.jpg",
           "alt": "FDM 层纹概念配图",
           "strip": [],
           "kind": "page",
           "route": "#/3d-print",
           "desc": "",
           "tags": "",
-          "slides": []
+          "slides": [],
+          "tone": "#2b2422"
         },
         {
           "num": "03",
@@ -247,26 +241,26 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270101-172622-bedx.jpg",
+          "cover": "assets/up-20270101-051639-po68.jpg",
           "alt": "FDM 层纹结 概念配图",
           "kicker": "MAIDPUNK <i>/</i> 3D PRINT",
           "h2": "复古未来风游戏主机",
           "desc": "灵感来源于苹果麦金塔\\索尼PS\\任天堂NES",
           "cta": "btn",
-          "ctaText": "查看详情",
+          "ctaText": "概念配图",
           "ctaTone": "yellow",
           "kind": "gallery",
-          "title": "复古未来风游戏主机",
+          "title": "物件与打印实验",
           "sub": "3D PRINT",
-          "gdesc": "灵感来源于苹果麦金塔\\索尼PS\\任天堂NES\n<br>前往小红书查看我的制作过程🎬\n<br> <a href=\"https://www.xiaohongshu.com/discovery/item/6a162893000000003700ccf1?source=webshare&xhsshare=pc_web&xsec_token=ABaPv9uY6vShw1eM4BKiPFFcGGtvgfULK5YEbub96uJhc=&xsec_source=pc_share\" target=\"_blank\" rel=\"noopener noreferrer\">跳转至小红书</a>",
+          "gdesc": "探索形态、层纹与材料的可能性。",
           "tags": "#3D打印",
           "slides": [
             {
-              "src": "assets/up-20270101-172647-h8xa.jpg",
+              "src": "assets/up-20270101-053009-0u8f.jpg",
               "label": "外形"
             },
             {
-              "src": "assets/up-20270101-172650-9b20.jpg",
+              "src": "assets/up-20270101-052103-rbk1.jpg",
               "label": "爆炸拆解图"
             }
           ],
@@ -319,16 +313,12 @@
               "label": "黑底黄标"
             },
             {
-              "src": "assets/panel-yellow.png",
-              "label": "黄底黑标"
-            },
-            {
               "src": "assets/panel-blue.png",
               "label": "蓝底白标"
             },
             {
-              "src": "assets/up-20270101-141108-6zs5.png",
-              "label": ""
+              "src": "assets/panel-yellow.png",
+              "label": "黄底黑标"
             }
           ]
         }
@@ -350,64 +340,27 @@
           "id": "file-01",
           "no": "FILE 01",
           "meta": "2024 · Blender",
-          "cover": "assets/up-20270101-160234-esl1.jpg",
+          "cover": "assets/kitchen.jpg",
           "alt": "奇异厨房系列",
           "title": "奇异厨房系列",
           "poster": false,
-          "kind": "gallery",
+          "kind": "page",
           "route": "#/visual-design?f=file-01",
-          "slides": [
-            {
-              "src": "assets/up-20270101-160252-8axk.jpg",
-              "label": "美味虫虫堡"
-            },
-            {
-              "src": "assets/up-20270101-160524-yysp.jpg",
-              "label": "抹茶爆浆蛙卵椰汁"
-            },
-            {
-              "src": "assets/up-20270101-160534-8vmc.jpg",
-              "label": "奇异厨房系列"
-            }
-          ],
-          "tone": "#332319",
-          "gdesc": "来自于2023年对于未来AI时代厨房的思考，如果机器人厨师只考虑营养，而无法共情人类的食物审美，那会是什么样的奇特体验？",
-          "tags": "#猎奇 #3D设计"
+          "slides": [],
+          "tone": "#332319"
         },
         {
           "id": "file-02",
           "no": "FILE 02",
           "meta": "Cinema 4D + Octane",
-          "cover": "assets/up-20270101-160934-4bv7.jpg",
-          "alt": "保时捷911的炫酷涂装",
-          "title": "保时捷911的炫酷涂装",
+          "cover": "assets/m-fuji.jpg",
+          "alt": "富士山车神",
+          "title": "富士山车神",
           "poster": false,
-          "kind": "gallery",
+          "kind": "page",
           "route": "#/visual-design?f=file-02",
-          "slides": [
-            {
-              "src": "assets/up-20270101-161531-yq5z.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-161057-r3wk.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-161534-1kae.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-161537-nj2z.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-161539-z8dk.jpg",
-              "label": ""
-            }
-          ],
-          "tone": "#23292E",
-          "fit": "cover"
+          "slides": [],
+          "tone": "#23292E"
         },
         {
           "id": "file-03",
@@ -451,38 +404,55 @@
       "style": "paint",
       "items": [
         {
-          "fit": "cover",
+          "fit": "contain",
           "stage": "roman",
           "no": "01",
-          "title": "MAIDPUNK 初号机",
-          "cover": "assets/up-20270101-161233-djz8.jpg",
+          "title": "ROMAN",
+          "cover": "assets/roman.jpg",
           "alt": "ROMAN",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/up-20270101-161506-uhqu.jpg",
-              "label": ""
+              "src": "assets/roman.jpg",
+              "label": "全幅"
             }
           ],
-          "tone": "#21252A",
-          "gdesc": "画了一天，用procreate画的"
+          "tone": "#21252A"
+        },
+        {
+          "fit": "contain",
+          "stage": "krusty",
+          "no": "02",
+          "title": "海绵宝宝：蟹堡王",
+          "cover": "assets/krusty.jpg",
+          "alt": "海绵宝宝：蟹堡王",
+          "kind": "gallery",
+          "sub": "PAINTING",
+          "tags": "#绘画",
+          "slides": [
+            {
+              "src": "assets/krusty.jpg",
+              "label": "全幅"
+            }
+          ],
+          "tone": "#273232"
         },
         {
           "fit": "contain",
           "stage": "adventure",
           "no": "03",
           "title": "出门探险要换上新衣服",
-          "cover": "assets/up-20270101-161707-b2n1.png",
-          "alt": "威尼斯水怪在看电视里的威尼斯水怪 [2018] ",
+          "cover": "assets/adventure.jpg",
+          "alt": "出门探险要换上新衣服",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/up-20270101-161723-dl5j.png",
-              "label": ""
+              "src": "assets/adventure.jpg",
+              "label": "全幅"
             }
           ],
           "tone": "#293334"
@@ -491,15 +461,19 @@
           "fit": "contain",
           "stage": "composition",
           "no": "04",
-          "title": "SCP看多了 [2021] ",
-          "cover": "assets/up-20270101-161838-9ago.jpg",
+          "title": "构图张力与色彩的情绪表达",
+          "cover": "assets/up-20270101-045713-ju4e.png",
           "alt": "构图张力与色彩的情绪表达",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/up-20270101-161827-9b4j.jpg",
+              "src": "assets/composition.jpg",
+              "label": "全幅"
+            },
+            {
+              "src": "assets/up-20270101-045730-xvec.png",
               "label": ""
             }
           ],
@@ -507,93 +481,21 @@
         },
         {
           "fit": "contain",
-          "stage": "krusty",
-          "no": "02",
-          "title": "纯粹的艺术作品 [2021] ",
-          "cover": "assets/up-20270101-162037-asdd.jpg",
-          "alt": "海绵宝宝：蟹堡王",
-          "kind": "gallery",
-          "sub": "PAINTING",
-          "tags": "#绘画",
-          "slides": [
-            {
-              "src": "assets/up-20270101-162514-glw9.jpg",
-              "label": ""
-            }
-          ],
-          "tone": "#273232"
-        },
-        {
-          "fit": "contain",
           "stage": "archie",
           "no": "05",
-          "title": "未来废土 [2021] ",
-          "cover": "assets/up-20270101-162357-mzj2.jpg",
+          "title": "Archie and Friends 16",
+          "cover": "assets/archie.jpg",
           "alt": "Archie and Friends 16",
           "kind": "gallery",
           "sub": "PAINTING",
           "tags": "#绘画",
           "slides": [
             {
-              "src": "assets/up-20270101-162454-n8v2.jpg",
-              "label": ""
+              "src": "assets/archie.jpg",
+              "label": "全幅"
             }
           ],
           "tone": "#2D261D"
-        },
-        {
-          "fit": "contain",
-          "stage": "roman",
-          "no": "05",
-          "title": "加州街头 [2022] ",
-          "cover": "assets/up-20270101-162737-o1il.jpg",
-          "alt": "Archie and Friends 16",
-          "kind": "gallery",
-          "sub": "PAINTING",
-          "tags": "#绘画",
-          "slides": [
-            {
-              "src": "assets/up-20270101-164050-wkjb.jpg",
-              "label": ""
-            }
-          ],
-          "tone": "#19242a"
-        },
-        {
-          "fit": "contain",
-          "stage": "roman",
-          "no": "05",
-          "title": "氛围感 [2022] ",
-          "cover": "assets/up-20270101-163101-4zkn.jpg",
-          "alt": "Archie and Friends 16",
-          "kind": "gallery",
-          "sub": "PAINTING",
-          "tags": "#绘画",
-          "slides": [
-            {
-              "src": "assets/up-20270101-163119-o6fq.jpg",
-              "label": ""
-            }
-          ],
-          "tone": "#1a1f2e"
-        },
-        {
-          "fit": "contain",
-          "stage": "roman",
-          "no": "05",
-          "title": "氛围感 [2022] ",
-          "cover": "assets/up-20270101-163101-4zkn.jpg",
-          "alt": "Archie and Friends 16",
-          "kind": "gallery",
-          "sub": "PAINTING",
-          "tags": "#绘画",
-          "slides": [
-            {
-              "src": "assets/up-20270101-163119-o6fq.jpg",
-              "label": ""
-            }
-          ],
-          "tone": "#1a1f2e"
         }
       ]
     },
@@ -625,33 +527,23 @@
         {
           "id": "file-03",
           "no": "FILE 03",
-          "sub": "甘孜 · 2023",
-          "title": "天空之城",
-          "cover": "assets/up-20270101-165847-uatd.jpg",
+          "sub": "乡坝头 · 2025",
+          "title": "田园写真",
+          "cover": "assets/m-tianyuan.jpg",
           "alt": "田园写真",
           "kind": "gallery",
           "gdesc": "天快黑了，画面里却多出了一点光。远处的楼房渐渐暗下去，栏杆前的两个人还抱在一起。",
           "tags": "#摄影 #暮色",
           "slides": [
             {
-              "src": "assets/up-20270101-165935-g0un.jpg",
-              "label": ""
+              "src": "assets/tianyuan-detail.jpg",
+              "thumb": "assets/tianyuan-thumb1.jpg",
+              "label": "主图"
             },
             {
-              "src": "assets/up-20270101-165943-nsvi.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-170008-5zvk.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-170010-o61i.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-165953-ddea.jpg",
-              "label": ""
+              "src": "assets/tianyuan-detail.jpg",
+              "thumb": "assets/tianyuan-thumb2.jpg",
+              "label": "局部"
             }
           ],
           "tone": "#21242C"
@@ -659,37 +551,23 @@
         {
           "id": "file-04",
           "no": "FILE 04",
-          "sub": "重庆 · 2023",
-          "title": "10月的重庆",
-          "cover": "assets/up-20270101-165322-lu2f.jpg",
+          "sub": "奇异厨房 · 2025",
+          "title": "黑暗料理",
+          "cover": "assets/m-heian.jpg",
           "alt": "黑暗料理",
           "kind": "gallery",
           "gdesc": "乍看只是一盘红油和辣椒。再看一眼，盘子中央有张猴脸，正从辣椒堆里望出来。",
           "tags": "#摄影 #奇异厨房",
           "slides": [
             {
-              "src": "assets/up-20270101-165335-3cyy.jpg",
-              "label": ""
+              "src": "assets/heian-detail.jpg",
+              "thumb": "assets/heian-thumb1.jpg",
+              "label": "主图"
             },
             {
-              "src": "assets/up-20270101-165345-3zri.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-165351-z6f3.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-165445-8l9i.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-165355-1e0w.jpg",
-              "label": ""
-            },
-            {
-              "src": "assets/up-20270101-165359-185z.jpg",
-              "label": ""
+              "src": "assets/heian-detail.jpg",
+              "thumb": "assets/heian-thumb2.jpg",
+              "label": "局部"
             }
           ],
           "tone": "#32251D"
@@ -709,16 +587,16 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270102-204540-imaa.webp",
-          "alt": "动态壁纸",
+          "cover": "assets/lab-tools.jpg",
+          "alt": "充电小队",
           "kicker": "PLAY LAB <i>/</i> TOOL 01",
-          "h2": "动态壁纸",
-          "desc": "日期的可视化动态壁纸<br>天气/月份/节气/星期",
+          "h2": "电量看板",
+          "desc": "查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。",
           "cta": "btn",
-          "ctaText": "查看详情",
+          "ctaText": "打开电量看板",
           "ctaTone": "blue",
           "kind": "link",
-          "href": "https://bcnvymi4ywp8.doubao.link/app/app_17n0gpsr2kb",
+          "href": "https://bcnvymi4ywp8.doubao.link/app/app_17n0d4mxhys",
           "title": "电量看板",
           "sub": "PLAY LAB / TOOL 01",
           "tags": "#小工具",
@@ -757,7 +635,7 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270102-202232-t2sw.jpg",
+          "cover": "assets/lab-games.jpg",
           "alt": "色彩泛滥 游戏封面",
           "kicker": "PLAY LAB <i>/</i> GAME 01",
           "h2": "色彩泛滥",
@@ -765,7 +643,7 @@
           "cta": "btn",
           "ctaText": "游戏预览",
           "ctaTone": "blue",
-          "kind": "link",
+          "kind": "gallery",
           "title": "色彩泛滥",
           "sub": "PLAY LAB / GAME 01",
           "gdesc": "经典策略益智小游戏",
@@ -775,8 +653,7 @@
               "src": "assets/lab-games.jpg",
               "label": "游戏封面"
             }
-          ],
-          "href": "https://unico4.github.io/Color/"
+          ]
         }
       ]
     },
