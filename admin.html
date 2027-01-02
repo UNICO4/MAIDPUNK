@@ -879,7 +879,8 @@ function drawList(){
             '<div><b>' + st.pv7 + '</b><span>近 7 天浏览</span></div>' +
             '<div><b>' + st.total + '</b><span>已读取记录</span></div></div>' +
             '<div class="sm" style="margin:0 0 10px;line-height:1.9">最多页面　<b style="color:#C8C5BE">' + esc(st.topPage) + '</b><br>' +
-            '最多来源　<b style="color:#C8C5BE">' + esc(st.topSrc) + '</b></div>' +
+            '最多来源　<b style="color:#C8C5BE">' + esc(st.topSrc) + '</b><br>' +
+            '最多城市　<b style="color:#C8C5BE">' + esc(st.topCity) + '</b></div>' +
             '<div class="empty">逐条明细在右边的「访问明细」里，整幅宽度显示，不用横向滚。</div>';
     }
     $('listBody').innerHTML = hv;
@@ -1152,77 +1153,109 @@ function drawImg(){
 }
 
 /* ================= 访客记录（Supabase） ================= */
-var VISIT_SQL = "-- 在 Supabase 的 SQL Editor 里整段执行一次，可重复跑（执行前把 CHANGE-ME-PASS 改成你自己的口令）\n" +
-"create table if not exists public.site_visits (\n" +
-"  id bigserial primary key,\n" +
-"  created_at timestamptz not null default now(),\n" +
-"  path text, title text, ref text, refhost text,\n" +
-"  ua text, lang text, langs text,\n" +
-"  os text, br text, dev text,\n" +
-"  vw int, vh int, sw int, sh int, tz text,\n" +
-"  dpr numeric(4,2), mem int, cores int, net text, touch int, scheme text,\n" +
-"  vid text, nv int, vc int,\n" +
-"  dwell int, scroll int, ip text, sid text\n" +
-");\n" +
-"-- 老表升级：逐列补齐（已存在就跳过）\n" +
-"alter table public.site_visits add column if not exists langs text;\n" +
-"alter table public.site_visits add column if not exists os text;\n" +
-"alter table public.site_visits add column if not exists br text;\n" +
-"alter table public.site_visits add column if not exists dev text;\n" +
-"alter table public.site_visits add column if not exists dpr numeric(4,2);\n" +
-"alter table public.site_visits add column if not exists mem int;\n" +
-"alter table public.site_visits add column if not exists cores int;\n" +
-"alter table public.site_visits add column if not exists net text;\n" +
-"alter table public.site_visits add column if not exists touch int;\n" +
-"alter table public.site_visits add column if not exists scheme text;\n" +
-"alter table public.site_visits add column if not exists vid text;\n" +
-"alter table public.site_visits add column if not exists nv int;\n" +
-"alter table public.site_visits add column if not exists vc int;\n" +
-"alter table public.site_visits add column if not exists dwell int;\n" +
-"alter table public.site_visits add column if not exists scroll int;\n" +
-"alter table public.site_visits add column if not exists ip text;\n" +
-"create index if not exists site_visits_created_idx on public.site_visits (created_at desc);\n" +
-"alter table public.site_visits enable row level security;\n" +
-"-- 权限：匿名只能 insert（写），不能 select（读）\n" +
-"revoke all on public.site_visits from anon, authenticated;\n" +
-"grant insert on public.site_visits to anon, authenticated;\n" +
-"grant usage, select on sequence public.site_visits_id_seq to anon, authenticated;\n" +
-"drop policy if exists vis_ins on public.site_visits;\n" +
-"create policy vis_ins on public.site_visits for insert to anon, authenticated with check (true);\n" +
-"-- 读取：必须带口令（函数体用单引号包裹、内部单引号写两遍，不用美元引用）\n" +
-"create or replace function public.visits_recent(pass text, lim int default 300)\n" +
-"returns setof public.site_visits language plpgsql security definer set search_path = public as\n" +
-"'begin\n" +
-"  if pass is null or pass <> ''CHANGE-ME-PASS'' then raise exception ''bad pass''; end if;\n" +
-"  return query select * from public.site_visits order by created_at desc limit greatest(1, least(coalesce(lim,300),1000));\n" +
-"end';\n" +
-"revoke all on function public.visits_recent(text, int) from public;\n" +
-"grant execute on function public.visits_recent(text, int) to anon, authenticated;\n" +
-"-- 离开页面时回填停留时长 / 最大滚动深度（只改这两列，按 sid + path 找最近一条）\n" +
-"create or replace function public.visits_leave(psid text, ppath text, pdwell int, pscroll int)\n" +
-"returns void language plpgsql security definer set search_path = public as\n" +
-"'begin\n" +
-"  if psid is null or psid = '''' then return; end if;\n" +
-"  update public.site_visits\n" +
-"     set dwell = greatest(coalesce(pdwell, 0), 0),\n" +
-"         scroll = greatest(0, least(coalesce(pscroll, 0), 100))\n" +
-"   where id = (select id from public.site_visits\n" +
-"                where sid = psid and path = coalesce(nullif(ppath, ''''), ''#/'')\n" +
-"                order by created_at desc limit 1);\n" +
-"end';\n" +
-"revoke all on function public.visits_leave(text, text, int, int) from public;\n" +
-"grant execute on function public.visits_leave(text, text, int, int) to anon, authenticated;\n" +
-"-- 记录访客 IP：Supabase 网关把来源 IP 放在 x-forwarded-for 里\n" +
-"create or replace function public.visits_ip() returns trigger\n" +
-"language plpgsql security definer set search_path = public as\n" +
-"'begin\n" +
-"  new.ip := coalesce(nullif(split_part(current_setting(''request.headers'', true)::json->>''x-forwarded-for'', '','', 1), ''''), new.ip);\n" +
-"  return new;\n" +
-" exception when others then\n" +
-"  return new;\n" +
-"end';\n" +
-"drop trigger if exists vis_ip on public.site_visits;\n" +
-"create trigger vis_ip before insert on public.site_visits for each row execute function public.visits_ip();";
+var VISIT_SQL = [
+"-- MAIDPUNK 访客记录 · 建表与权限（可重复执行，整段选中后点一次 Run）",
+"-- 用法：整段选中后点一次 Run。口令就在下面 site_pass 那行的 insert 里，改口令时和配置台「读取口令」保持一致",
+"",
+"create table if not exists public.site_visits (",
+"  id bigserial primary key,",
+"  created_at timestamptz not null default now(),",
+"  path text, title text, ref text, refhost text,",
+"  ua text, lang text, langs text,",
+"  os text, br text, dev text,",
+"  vw int, vh int, sw int, sh int, tz text,",
+"  dpr numeric(4,2), mem int, cores int, net text, touch int, scheme text,",
+"  vid text, nv int, vc int,",
+"  dwell int, scroll int, ip text, sid text,",
+"  country text, region text, city text, isp text",
+");",
+"",
+"-- 老表升级：逐列补齐（已存在就跳过）",
+"alter table public.site_visits add column if not exists langs text;",
+"alter table public.site_visits add column if not exists os text;",
+"alter table public.site_visits add column if not exists br text;",
+"alter table public.site_visits add column if not exists dev text;",
+"alter table public.site_visits add column if not exists dpr numeric(4,2);",
+"alter table public.site_visits add column if not exists mem int;",
+"alter table public.site_visits add column if not exists cores int;",
+"alter table public.site_visits add column if not exists net text;",
+"alter table public.site_visits add column if not exists touch int;",
+"alter table public.site_visits add column if not exists scheme text;",
+"alter table public.site_visits add column if not exists vid text;",
+"alter table public.site_visits add column if not exists nv int;",
+"alter table public.site_visits add column if not exists vc int;",
+"alter table public.site_visits add column if not exists dwell int;",
+"alter table public.site_visits add column if not exists scroll int;",
+"alter table public.site_visits add column if not exists ip text;",
+"alter table public.site_visits add column if not exists country text;",
+"alter table public.site_visits add column if not exists region text;",
+"alter table public.site_visits add column if not exists city text;",
+"alter table public.site_visits add column if not exists isp text;",
+"",
+"create index if not exists site_visits_created_idx on public.site_visits (created_at desc);",
+"",
+"-- 权限：匿名只能写一条，读不到明细",
+"alter table public.site_visits enable row level security;",
+"revoke all on public.site_visits from anon, authenticated;",
+"grant insert on public.site_visits to anon, authenticated;",
+"grant usage, select on sequence public.site_visits_id_seq to anon, authenticated;",
+"drop policy if exists vis_ins on public.site_visits;",
+"create policy vis_ins on public.site_visits for insert to anon, authenticated with check (true);",
+"",
+"-- 口令单独存一行，函数体里就不用再嵌引号（嵌引号是最容易被复制粘贴改坏的地方）",
+"create table if not exists public.site_pass (id int primary key, v text);",
+"delete from public.site_pass where id = 1;",
+"insert into public.site_pass (id, v) values (1, 'CHANGE-ME-PASS');",
+"alter table public.site_pass enable row level security;",
+"revoke all on public.site_pass from anon, authenticated;",
+"",
+"-- 读取：口令对才返回数据，不对返回空",
+"create or replace function public.visits_recent(pass text, lim int default 300)",
+"returns setof public.site_visits",
+"language sql security definer set search_path = public",
+"as 'select * from public.site_visits where $1 = (select v from public.site_pass where id = 1) order by created_at desc limit least(coalesce($2, 300), 1000)';",
+"revoke all on function public.visits_recent(text, int) from public;",
+"grant execute on function public.visits_recent(text, int) to anon, authenticated;",
+"",
+"-- 离开页面时回填停留时长和最大滚动深度（按会话 + 页面找最近一条）",
+"create or replace function public.visits_leave(psid text, ppath text, pdwell int, pscroll int)",
+"returns void",
+"language sql security definer set search_path = public",
+"as 'update public.site_visits set dwell = greatest(coalesce($3, 0), 0), scroll = greatest(0, least(coalesce($4, 0), 100)) where id = (select id from public.site_visits where sid = $1 and path = $2 order by created_at desc limit 1)';",
+"revoke all on function public.visits_leave(text, text, int, int) from public;",
+"grant execute on function public.visits_leave(text, text, int, int) to anon, authenticated;",
+"",
+"-- IP：直接从 Supabase 网关的请求头取，做成列默认值，不再用触发器",
+"alter table public.site_visits alter column ip set default (nullif(split_part(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ',', 1), ''));",
+"drop trigger if exists vis_ip on public.site_visits;",
+"drop function if exists public.visits_ip();",
+"",
+"-- 归属地回填：配置台查到某个 IP 的城市/运营商后，按 IP 一次性补齐同名 IP 的那几行",
+"create or replace function public.visits_geo(pip text, pcountry text, pregion text, pcity text, pisp text, pass text)",
+"returns void",
+"language sql security definer set search_path = public",
+"as 'update public.site_visits set country = coalesce($2, country), region = coalesce($3, region), city = coalesce($4, city), isp = coalesce($5, isp) where ip = $1 and $6 = (select v from public.site_pass where id = 1)';",
+"revoke all on function public.visits_geo(text, text, text, text, text, text) from public;",
+"grant execute on function public.visits_geo(text, text, text, text, text, text) to anon, authenticated;"
+].join('\n') + '\n';
+/* 复制/下载时，如果「读取口令」已经填了，就直接替换掉占位符，省得两处口令对不上 */
+function sqlWithPass(){
+  var p = String((store.opts && store.opts.visit && store.opts.visit.pass) || '').trim().replace(/'/g, '');
+  return p ? VISIT_SQL.split('CHANGE-ME-PASS').join(p) : VISIT_SQL;
+}
+/* 下载成 .sql 文件：在记事本里全选复制，粘到 Supabase 就不会被聊天/网页改写字符了 */
+function downloadSql(){
+  var txt = sqlWithPass().replace(/\r?\n/g, '\r\n');
+  try{
+    var blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'maidpunk-visits.sql';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 600);
+    toast('已下载 maidpunk-visits.sql');
+  }catch(e){ toast('下载失败，改用「复制建表 SQL」'); }
+}
 
 /* Supabase 后台「数据 API」页给的地址带 /rest/v1/，这里统一归一化成只有域名：
    少了这一步，拼出来会是 /rest/v1/rest/v1/rpc/... → 404 PGRST125 */
@@ -1264,7 +1297,7 @@ function visStat(){
   var rows = VIS.rows, t0 = new Date();
   t0.setHours(0, 0, 0, 0);
   var d7 = new Date(t0.getTime() - 6 * 86400000);
-  var today = 0, uv7 = {}, pv7 = 0, pages = {}, srcs = {};
+  var today = 0, uv7 = {}, pv7 = 0, pages = {}, srcs = {}, cities = {};
   rows.forEach(function(r){
     var d = new Date(r.created_at);
     if(isNaN(d.getTime())) return;
@@ -1274,9 +1307,10 @@ function visStat(){
     pages[pg] = (pages[pg] || 0) + 1;
     var sh = r.refhost || '直接访问';
     srcs[sh] = (srcs[sh] || 0) + 1;
+    if(r.city){ var ct = r.city + (r.region && r.region !== r.city ? ' · ' + r.region : ''); cities[ct] = (cities[ct] || 0) + 1; }
   });
   return {today: today, pv7: pv7, uv7: Object.keys(uv7).length, total: rows.length,
-          topPage: topOf(pages), topSrc: topOf(srcs)};
+          topPage: topOf(pages), topSrc: topOf(srcs), topCity: topOf(cities)};
 }
 function visitRefresh(){
   if(typeof drawRail === 'function') drawRail();
@@ -1297,12 +1331,134 @@ function loadVisits(){
     return r.text().then(function(t){ throw new Error(r.status + ' · ' + String(t).slice(0, 140)); });
   }).then(function(j){
     VIS.loading = false; VIS.rows = Array.isArray(j) ? j : []; VIS.at = new Date(); visitRefresh();
+    geoResolve();
   }).catch(function(err){
     VIS.loading = false; VIS.rows = []; VIS.at = new Date();
     VIS.err = /bad pass|口令/i.test(err.message || '') ? '读取口令不对：和 SQL 函数里的口令要完全一致'
             : (err.message || '读取失败');
     visitRefresh();
   });
+}
+
+/* ---------- IP 归属地：城市 / 地区 / 运营商 ----------
+   站点上报拿不到这些，只有 IP。配置台读到记录后按 IP 去查一次，
+   结果缓存在本机（mp_geo），并顺手回填进 Supabase（visits_geo），
+   这样换台电脑看、或直接在 Supabase 表里看也带上归属地。 */
+var GEOC = null;          // ip -> {country,region,city,isp}（含失败标记）
+var GEON = {run: 0, done: 0, miss: 0};
+function geoCacheLoad(){
+  if(GEOC) return GEOC;
+  try{ GEOC = JSON.parse(localStorage.getItem('mp_geo') || '{}') || {}; }catch(e){ GEOC = {}; }
+  return GEOC;
+}
+function geoCacheSave(){
+  try{
+    var k = Object.keys(GEOC || {});
+    if(k.length > 1200){   // 别把 localStorage 撑爆
+      var keep = {};
+      k.slice(-800).forEach(function(x){ keep[x] = GEOC[x]; });
+      GEOC = keep;
+    }
+    localStorage.setItem('mp_geo', JSON.stringify(GEOC));
+  }catch(e){}
+}
+function ipUsable(ip){
+  ip = String(ip || '').trim();
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return false;         // 只看 IPv4
+  if(/^(10\.|127\.|192\.168\.|169\.254\.)/.test(ip)) return false;
+  if(/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) return false;
+  return true;
+}
+/* 三个免费源依次试：ipwho.is / ipapi.co / freeipapi（前两个带运营商） */
+function geoFetch(ip, cb){
+  var picks = [
+    {u: 'https://ipwho.is/' + ip, f: function(j){
+      if(!j || j.success === false || !(j.city || j.region || j.country)) return null;
+      var c = j.connection || {};
+      return {country: j.country || '', region: j.region || '', city: j.city || '', isp: c.isp || c.org || ''};
+    }},
+    {u: 'https://ipapi.co/' + ip + '/json/', f: function(j){
+      if(!j || j.error || !(j.city || j.region || j.country_name)) return null;
+      return {country: j.country_name || '', region: j.region || '', city: j.city || '', isp: j.org || ''};
+    }},
+    {u: 'https://freeipapi.com/api/json/' + ip, f: function(j){
+      if(!j || !j.countryName) return null;
+      return {country: j.countryName || '', region: j.regionName || '', city: j.cityName || '', isp: ''};
+    }}
+  ];
+  var i = 0;
+  function next(){
+    if(i >= picks.length){ cb(null); return; }
+    var p = picks[i++];
+    var ctl = null, to = null;
+    try{ if(window.AbortController){ ctl = new AbortController(); to = setTimeout(function(){ ctl.abort(); }, 7000); } }catch(e){}
+    fetch(p.u, {signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(to) clearTimeout(to);
+        var g = null;
+        try{ g = p.f(j); }catch(e){ g = null; }
+        if(g && (g.city || g.region || g.country)) cb(g); else next();
+      })
+      .catch(function(){ if(to) clearTimeout(to); next(); });
+  }
+  next();
+}
+/* 把解析结果写回 Supabase（同一个 IP 的所有行一起补），失败不影响本地显示 */
+function geoPersist(ip, g){
+  var v = visitCfg();
+  if(!v.url || !v.key || !v.pass) return;
+  try{
+    fetch(String(v.url).replace(/\/+$/, '') + '/rest/v1/rpc/visits_geo', {
+      method: 'POST', keepalive: true,
+      headers: {'Content-Type': 'application/json', 'apikey': v.key, 'Authorization': 'Bearer ' + v.key},
+      body: JSON.stringify({pip: ip, pcountry: g.country || '', pregion: g.region || '', pcity: g.city || '', pisp: g.isp || '', pass: v.pass})
+    }).catch(function(){});
+  }catch(e){}
+}
+function geoApply(ip, g){
+  (VIS.rows || []).forEach(function(r){
+    if(String(r.ip || '') !== ip) return;
+    r.country = g.country || r.country; r.region = g.region || r.region;
+    r.city = g.city || r.city; r.isp = g.isp || r.isp;
+  });
+}
+function geoResolve(){
+  var cache = geoCacheLoad();
+  var todo = [], seen = {};
+  (VIS.rows || []).forEach(function(r){
+    var ip = String(r.ip || '').trim();
+    if(!ip || seen[ip] || !ipUsable(ip)) return;
+    if(r.city && r.isp) return;                   // 表里已经有归属地了，不重复查
+    seen[ip] = 1;
+    if(cache[ip]){ geoApply(ip, cache[ip]); return; }   // 本地有缓存，直接补到内存里的行上
+    todo.push(ip);
+  });
+  if(!todo.length){ return; }
+  GEON = {run: todo.length, done: 0, miss: 0};
+  VIS.geoTip = '解析归属地 0/' + todo.length;
+  drawVisit();
+  var idx = 0, dirty = 0;
+  function step(){
+    if(idx >= todo.length){
+      VIS.geoTip = GEON.miss ? ('归属地：' + (GEON.run - GEON.miss) + ' 个 IP 已解析，' + GEON.miss + ' 个查询失败')
+                             : ('归属地已解析 ' + GEON.run + ' 个 IP');
+      geoCacheSave();
+      if(state.sec === '__visit') drawVisit();
+      setTimeout(function(){ VIS.geoTip = ''; }, 6000);
+      return;
+    }
+    var ip = todo[idx++];
+    geoFetch(ip, function(g){
+      GEON.done++;
+      if(g){ GEOC[ip] = g; geoApply(ip, g); geoPersist(ip, g); dirty++; }
+      else { GEON.miss++; }
+      VIS.geoTip = '解析归属地 ' + GEON.done + '/' + GEON.run;
+      if(dirty >= 4 || GEON.done === GEON.run){ dirty = 0; geoCacheSave(); if(state.sec === '__visit') drawVisit(); }
+      setTimeout(step, 220);   // 稍微慢一点，别把免费接口打炸
+    });
+  }
+  step();
 }
 function copyText(txt, ok){
   function fallback(){
@@ -1327,7 +1483,8 @@ function drawVisit(){
   $('form').innerHTML = h;
 }
 function visitMeta(){
-  return VIS.loading ? '读取中…' : (VIS.at ? ('更新于 ' + VIS.at.toLocaleTimeString('zh-CN')) : '还没读取');
+  var t = VIS.loading ? '读取中…' : (VIS.at ? ('更新于 ' + VIS.at.toLocaleTimeString('zh-CN')) : '还没读取');
+  return VIS.geoTip ? (t + ' · ' + VIS.geoTip) : t;
 }
 function visitTabs(){
   function t(k, label){ return '<button class="vtab' + (VIS.view === k ? ' on' : '') + '" data-op="vview" data-k="' + k + '">' + label + '</button>'; }
@@ -1369,6 +1526,8 @@ function visitDetail(r){
     vdLine('语言', langAll.join(', '), false) +
     vdLine('时区', r.tz, false) +
     vdLine('IP', r.ip, false) +
+    vdLine('位置', [r.country, r.region, r.city].filter(Boolean).join(' · '), false) +
+    vdLine('运营商', r.isp, false) +
     vdLine('访客', r.vid ? (r.vid + ' · 第 ' + (r.vc || 1) + ' 次 · ' + (r.nv === 1 ? '首次访问' : '回访')) : '—', false) +
     vdLine('停留 / 滚动', (r.dwell ? Math.round(r.dwell / 1000) + 's' : '—') + ' / ' + (r.scroll != null ? r.scroll + '%' : '—'), false) +
     vdLine('会话', r.sid, false) +
@@ -1381,7 +1540,7 @@ function visitRecBox(){
   if(!VIS.rows.length){
     var v = visitCfg();
     if(!(v.on && v.url && v.key)) return '<div class="vempty">还没配好。点上面「连接设置」填地址、key、口令，并打开开关，再刷新记录。</div>';
-    return '<div class="vempty">还没有记录：站点被打开一次才会写一条。点右上「刷新记录」再看。</div>';
+    return '<div class="vempty">还没有记录。两种可能：一是站点还没被打开过（新开一个标签访问官网就会写一条），二是「读取口令」和 SQL 里存的口令不一致。改完点右上「刷新记录」。</div>';
   }
   var st = visStat(), ms = visMore();
   var h = '<div class="vsum">共 <b>' + st.total + '</b> 条 · 今日 <b>' + st.today + '</b> · 近 7 天 <b>' + st.pv7 +
@@ -1390,19 +1549,22 @@ function visitRecBox(){
       '</b>' + (ms.scroll ? ' · 平均滚动 <b>' + ms.scroll + '%</b>' : '') : '') +
     '<span class="vhip">点任意一行展开详情</span></div>';
   h += '<div class="vtablewrap"><table class="vtbl"><thead><tr>' +
-    '<th>时间</th><th>页面</th><th>设备</th><th>屏幕</th><th>停留</th><th>滚动</th><th>来源</th>' +
+    '<th>时间</th><th>页面</th><th>设备</th><th>屏幕</th><th>位置</th><th>停留</th><th>滚动</th><th>来源</th>' +
     '</tr></thead><tbody>';
   VIS.rows.forEach(function(r, i){
     var dev = [r.dev, r.os, r.br].filter(Boolean).join(' · ') || uaShort(r.ua);
+    var loc = r.city ? (r.city + (r.region && r.region !== r.city ? ' · ' + r.region : '')) : '';
     h += '<tr class="vrow" data-i="' + i + '">' +
       '<td class="m">' + esc(vTime(r.created_at)) + '</td>' +
       '<td class="p">' + esc(r.path || '—') + '</td>' +
       '<td>' + esc(dev) + '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.ip || '') + '</div></td>' +
       '<td class="m">' + esc((r.vw || 0) + '×' + (r.vh || 0)) + (r.dpr && r.dpr != 1 ? '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.dpr + 'x') + '</div>' : '') + '</td>' +
+      '<td>' + (loc ? esc(loc) : '<span class="m" style="color:#5F5D59">—</span>') +
+        (r.isp ? '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.isp) + '</div>' : '') + '</td>' +
       '<td class="m">' + (r.dwell ? esc(Math.round(r.dwell / 1000) + 's') : '—') + '</td>' +
       '<td class="m">' + (r.scroll != null ? esc(r.scroll + '%') : '—') + '</td>' +
       '<td>' + esc(r.refhost || '直接访问') + '</td></tr>' +
-      '<tr class="vdet" data-i="' + i + '" hidden><td colspan="7">' + visitDetail(r) + '</td></tr>';
+      '<tr class="vdet" data-i="' + i + '" hidden><td colspan="8">' + visitDetail(r) + '</td></tr>';
   });
   h += '</tbody></table></div>';
   return h;
@@ -1421,10 +1583,12 @@ function visitCfgBox(v){
       '<div class="fld"><label>读取口令</label><input type="text" data-v="pass" value="' + esc(v.pass) + '" placeholder="和 SQL 里一致"><div class="sm">只存在本机浏览器，不会写进网页。</div></div>' +
     '</div></fieldset>';
   h += '<fieldset><legend>第一次用：跑一次 SQL</legend>' +
-    '<div class="hint" style="margin:0 0 8px">打开 Supabase → <b>SQL Editor</b> → New query，把下面整段粘进去点 Run。执行前先把 <code>CHANGE-ME-PASS</code> 换成你自己的口令，上面的「读取口令」填同一个。</div>' +
-    '<textarea class="copybox" readonly>' + esc(VISIT_SQL) + '</textarea>' +
-    '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn--sm" data-op="visitsql">复制建表 SQL</button>' +
+    '<div class="hint" style="margin:0 0 8px">打开 Supabase → <b>SQL Editor</b> → New query，把整段脚本粘进去点 Run。脚本里的口令会自动跟着上面「读取口令」走，先填口令再复制/下载。脚本可以反复跑；加了新列（比如归属地）也是再跑一次就补齐。</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn btn--sm" data-op="visitsql">复制建表 SQL</button>' +
+      '<button class="btn btn--sm" data-op="visitsqlfile">下载 .sql 文件</button>' +
       '<button class="btn btn--sm" data-op="visitget">读取记录</button></div>' +
+    '<div class="hint" style="margin:0 0 8px">粘贴后如果报 <code>syntax error at or near</code> 这类语法错，说明复制链路把字符改坏了：改用「下载 .sql 文件」，用记事本打开 → Ctrl+A 全选 → Ctrl+C，再粘进 SQL Editor。</div>' +
+    '<textarea class="copybox" readonly>' + esc(sqlWithPass()) + '</textarea>' +
     '</fieldset>';
   return h;
 }
@@ -1936,7 +2100,8 @@ document.addEventListener('click', function(e){
   if(op === 'imgtest'){ imgTest(); return; }
   if(op === 'visitget'){ loadVisits(); return; }
   if(op === 'vview'){ VIS.view = opEl.getAttribute('data-k') === 'cfg' ? 'cfg' : 'rec'; drawVisit(); return; }
-  if(op === 'visitsql'){ copyText(VISIT_SQL, function(){ toast('建表 SQL 已复制，去 Supabase 粘贴运行'); }); return; }
+  if(op === 'visitsql'){ copyText(sqlWithPass(), function(){ toast('建表 SQL 已复制，去 Supabase 粘贴运行'); }); return; }
+  if(op === 'visitsqlfile'){ downloadSql(); return; }
   var s = secById(state.sec); if(!s) return;
 
   if(op === 'add'){
