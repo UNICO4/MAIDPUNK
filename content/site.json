@@ -765,7 +765,7 @@
           "cta": "btn",
           "ctaText": "游戏预览",
           "ctaTone": "blue",
-          "kind": "gallery",
+          "kind": "link",
           "title": "色彩泛滥",
           "sub": "PLAY LAB / GAME 01",
           "gdesc": "经典策略益智小游戏",
@@ -775,7 +775,8 @@
               "src": "assets/lab-games.jpg",
               "label": "游戏封面"
             }
-          ]
+          ],
+          "href": "https://unico4.github.io/Color/"
         }
       ]
     },
