@@ -291,7 +291,7 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/up-20270101-173105-ljkv.jpg",
+          "cover": "assets/brand-triptych.png",
           "alt": "灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标",
           "kicker": "MAIDPUNK <i>/</i> BRAND STUDY",
           "h2": "灵感闪存计划",
@@ -700,10 +700,10 @@
       "variant": "lab",
       "items": [
         {
-          "cover": "assets/lab-tools.jpg",
+          "cover": "assets/up-20270102-164322-6oiw.jpg",
           "alt": "充电小队",
           "kicker": "PLAY LAB <i>/</i> TOOL 01",
-          "h2": "电量看板",
+          "h2": "日期进度条动态壁纸",
           "desc": "查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。",
           "cta": "btn",
           "ctaText": "打开电量看板",
