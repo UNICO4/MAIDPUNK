@@ -1162,10 +1162,20 @@ var VISIT_SQL = "-- 在 Supabase 的 SQL Editor 里整段执行一次（执行�
 "revoke all on function public.visits_recent(text, int) from public;\n" +
 "grant execute on function public.visits_recent(text, int) to anon, authenticated;";
 
+/* Supabase 后台「数据 API」页给的地址带 /rest/v1/，这里统一归一化成只有域名：
+   少了这一步，拼出来会是 /rest/v1/rest/v1/rpc/... → 404 PGRST125 */
+function sbBase(u){
+  return String(u == null ? '' : u).trim()
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
+}
 function visitCfg(){
   store.opts = store.opts || {};
   var v = store.opts.visit || {};
-  return {on: !!v.on, url: v.url || '', key: v.key || '', table: v.table || 'site_visits', pass: v.pass || ''};
+  var u = sbBase(v.url);
+  if(u !== (v.url || '')) v.url = u;   // 就地修好老数据，下次保存到云端就是干净地址
+  return {on: !!v.on, url: u, key: String(v.key || '').trim(), table: v.table || 'site_visits', pass: v.pass || ''};
 }
 var VIS = {rows: [], err: '', at: null, loading: false};
 function uaShort(ua){
@@ -1249,7 +1259,7 @@ function drawVisit(){
     '<div class="fld"><label style="display:flex;gap:9px;align-items:center;color:#C8C5BE"><input type="checkbox" data-v="on"' + (v.on ? ' checked' : '') + '> 开启访客记录</label>' +
       '<div class="sm">关掉后站点不再上报，已经记下的数据不会删。</div></div></fieldset>';
   h += '<fieldset><legend>连接</legend>' +
-    '<div class="fld"><label>Supabase 项目地址</label><input type="text" data-v="url" value="' + esc(v.url) + '" placeholder="https://xxxx.supabase.co"><div class="sm">Supabase 后台 → Project Settings → Data API 里的 Project URL。</div></div>' +
+    '<div class="fld"><label>Supabase 项目地址</label><input type="text" data-v="url" value="' + esc(v.url) + '" placeholder="https://xxxx.supabase.co"><div class="sm">只要域名 https://xxxx.supabase.co 这一段；粘了带 /rest/v1/ 的整串也没关系，会自动去掉。</div></div>' +
     '<div class="fld"><label>匿名 key（publishable）</label><input type="text" data-v="key" value="' + esc(v.key) + '" placeholder="sb_publishable_…"><div class="sm">这把 key 会随网页公开，所以表只给它「写入」权限、不给读。不要填 service_role。</div></div>' +
     '<div class="grid2">' +
       '<div class="fld"><label>表名</label><input type="text" data-v="table" value="' + esc(v.table) + '"></div>' +
@@ -1844,9 +1854,13 @@ document.addEventListener('input', function(e){
   if(t.hasAttribute && t.hasAttribute('data-v')){
     store.opts = store.opts || {};
     store.opts.visit = store.opts.visit || {};
-    store.opts.visit[t.getAttribute('data-v')] = t.type === 'checkbox' ? t.checked : t.value;
+    var dv = t.getAttribute('data-v');
+    var vv = t.type === 'checkbox' ? t.checked : t.value;
+    if(dv === 'url'){ vv = sbBase(vv); t.value = vv; }
+    if(dv === 'key'){ vv = String(vv).trim(); t.value = vv; }
+    store.opts.visit[dv] = vv;
     save();
-    if(t.getAttribute('data-v') === 'on'){ drawRail(); drawList(); }
+    if(dv === 'on'){ drawRail(); drawList(); }
     return;
   }
   var s = secById(state.sec); if(!s) return;
