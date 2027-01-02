@@ -423,6 +423,16 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   }
   document.addEventListener('load', function(e){ clear(e.target); }, true);
   document.addEventListener('error', function(e){ clear(e.target); }, true);
+  /* CDN 挂了就自动退回同源 assets/：图片地址里带的是图床前缀，去掉前缀就是真实路径 */
+  window.MP_IMG_BASE = '';
+  document.addEventListener('error', function(e){
+    var t = e.target, base = window.MP_IMG_BASE || '';
+    if(!t || !base || t.tagName !== 'IMG' || t.hasAttribute('data-cdnfail')) return;
+    var s = t.getAttribute('src') || '';
+    if(s.indexOf(base) !== 0) return;
+    t.setAttribute('data-cdnfail', '1');
+    t.setAttribute('src', s.slice(base.length));
+  }, true);
   function boot(){ scan(document); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
@@ -474,9 +484,9 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 <section class="hero">
   <div class="flow" aria-hidden="true">
     <!--MP:s:home-flow--><div class="flow-row flow-row--1 is-left"><div class="flow-track"><div class="flow-group"><img src="assets/kitchen.jpg" alt="奇异厨房系列" loading="eager" fetchpriority="high"><img src="assets/m-fuji.jpg" alt="富士山车神" loading="eager" fetchpriority="high"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV" loading="eager" fetchpriority="high"><img src="assets/roman.jpg" alt="ROMAN" loading="eager" fetchpriority="high"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王" loading="eager" fetchpriority="high"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服" loading="eager" fetchpriority="high"></div><div class="flow-group"><img src="assets/kitchen.jpg" alt="奇异厨房系列" loading="eager" fetchpriority="high"><img src="assets/m-fuji.jpg" alt="富士山车神" loading="eager" fetchpriority="high"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV" loading="eager" fetchpriority="high"><img src="assets/roman.jpg" alt="ROMAN" loading="eager" fetchpriority="high"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王" loading="eager" fetchpriority="high"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服" loading="eager" fetchpriority="high"></div><div class="flow-group"><img src="assets/kitchen.jpg" alt="奇异厨房系列" loading="eager" fetchpriority="high"><img src="assets/m-fuji.jpg" alt="富士山车神" loading="eager" fetchpriority="high"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV" loading="eager" fetchpriority="high"><img src="assets/roman.jpg" alt="ROMAN" loading="eager" fetchpriority="high"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王" loading="eager" fetchpriority="high"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服" loading="eager" fetchpriority="high"></div></div></div>
-    <div class="flow-row flow-row--2 is-right"><div class="flow-track"><div class="flow-group"><img src="assets/roman.jpg" alt="ROMAN"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"></div><div class="flow-group"><img src="assets/roman.jpg" alt="ROMAN"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"></div><div class="flow-group"><img src="assets/roman.jpg" alt="ROMAN"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"></div></div></div>
-    <div class="flow-row flow-row--3 is-left"><div class="flow-track"><div class="flow-group"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div><div class="flow-group"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div><div class="flow-group"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img src="assets/archie.jpg" alt="Archie and Friends 16"><img src="assets/m-tianyuan.jpg" alt="田园写真"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div></div></div>
-    <div class="flow-row flow-row--4 is-right"><div class="flow-track"><div class="flow-group"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img src="assets/kitchen.jpg" alt="奇异厨房系列"><img src="assets/m-fuji.jpg" alt="富士山车神"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div><div class="flow-group"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img src="assets/kitchen.jpg" alt="奇异厨房系列"><img src="assets/m-fuji.jpg" alt="富士山车神"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div><div class="flow-group"><img src="assets/m-heian.jpg" alt="黑暗料理"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img src="assets/kitchen.jpg" alt="奇异厨房系列"><img src="assets/m-fuji.jpg" alt="富士山车神"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div></div></div><!--MP:e:home-flow-->
+    <div class="flow-row flow-row--2 is-right"><div class="flow-track"><div class="flow-group"><img loading="lazy" decoding="async" src="assets/roman.jpg" alt="ROMAN"><img loading="lazy" decoding="async" src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img loading="lazy" decoding="async" src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/roman.jpg" alt="ROMAN"><img loading="lazy" decoding="async" src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img loading="lazy" decoding="async" src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/roman.jpg" alt="ROMAN"><img loading="lazy" decoding="async" src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"><img loading="lazy" decoding="async" src="assets/adventure.jpg" alt="出门探险要换上新衣服"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"></div></div></div>
+    <div class="flow-row flow-row--3 is-left"><div class="flow-track"><div class="flow-group"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div></div></div>
+    <div class="flow-row flow-row--4 is-right"><div class="flow-track"><div class="flow-group"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img loading="lazy" decoding="async" src="assets/kitchen.jpg" alt="奇异厨房系列"><img loading="lazy" decoding="async" src="assets/m-fuji.jpg" alt="富士山车神"><img loading="lazy" decoding="async" src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img loading="lazy" decoding="async" src="assets/kitchen.jpg" alt="奇异厨房系列"><img loading="lazy" decoding="async" src="assets/m-fuji.jpg" alt="富士山车神"><img loading="lazy" decoding="async" src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div><div class="flow-group"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"><img loading="lazy" decoding="async" src="assets/kitchen.jpg" alt="奇异厨房系列"><img loading="lazy" decoding="async" src="assets/m-fuji.jpg" alt="富士山车神"><img loading="lazy" decoding="async" src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></div></div></div><!--MP:e:home-flow-->
   </div>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-inner">
@@ -661,7 +671,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       </div>
 
       <!--MP:s:home-feat--><a class="feat" href="#/visual-design?f=file-01" data-kind="page">
-        <span class="feat-img"><img src="assets/feat-kitchen.jpg" alt="奇异厨房系列 主视觉"></span>
+        <span class="feat-img"><img loading="lazy" decoding="async" src="assets/feat-kitchen.jpg" alt="奇异厨房系列 主视觉"></span>
         <span class="feat-body">
           <span class="kicker">01/数字艺术</span>
           <span class="feat-num">#01</span>
@@ -674,29 +684,29 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
       <!--MP:s:home-mcards--><div class="grid grid-3">
         <a class="m-card" href="#/visual-design?f=file-02" data-kind="page">
-          <span class="m-img"><span class="m-tag">02 / ARCHIVE</span><img src="assets/m-fuji.jpg" alt="富士山车神"></span>
+          <span class="m-img"><span class="m-tag">02 / ARCHIVE</span><img loading="lazy" decoding="async" src="assets/m-fuji.jpg" alt="富士山车神"></span>
           <span class="m-foot"><span class="m-row"><span>02/数字艺术</span><span>Cinema 4D + Octane</span></span><span class="m-title">富士山车神<span class="arw">&#8599;</span></span></span>
         </a>
         <a class="m-card" href="#/photography?f=file-03" data-kind="page">
-          <span class="m-img"><span class="m-tag">03 / ARCHIVE</span><img src="assets/m-tianyuan.jpg" alt="田园写真"></span>
+          <span class="m-img"><span class="m-tag">03 / ARCHIVE</span><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"></span>
           <span class="m-foot"><span class="m-row"><span>03/摄影</span><span>乡坝头 &middot; 2025</span></span><span class="m-title">田园写真<span class="arw">&#8599;</span></span></span>
         </a>
         <a class="m-card" href="#/photography?f=file-04" data-kind="page">
-          <span class="m-img"><span class="m-tag">04 / ARCHIVE</span><img src="assets/m-heian.jpg" alt="黑暗料理"></span>
+          <span class="m-img"><span class="m-tag">04 / ARCHIVE</span><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"></span>
           <span class="m-foot"><span class="m-row"><span>04/摄影</span><span>奇异厨房 &middot; 2025</span></span><span class="m-title">黑暗料理<span class="arw">&#8599;</span></span></span>
         </a>
       </div><!--MP:e:home-mcards-->
 
       <!--MP:s:home-wide--><div class="grid grid-2">
         <a class="m-card m-card--wide" href="#/3d-print" data-kind="page">
-          <span class="m-img"><img src="assets/m-fdm.jpg" alt="FDM 层纹概念配图"></span>
+          <span class="m-img"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹概念配图"></span>
           <span class="m-foot m-foot--row"><span><b>01</b> 3D 打印 <i>3D PRINT</i></span><span>概念配图 <span class="arw">&#8599;</span></span></span>
         </a>
         <a class="m-card m-card--wide" href="#/painting" data-kind="page">
           <span class="m-strip">
-            <img src="assets/strip1.jpg" alt="绘画 ROMAN">
-            <img src="assets/strip2.jpg" alt="绘画 出门探险要换上新衣服">
-            <img src="assets/strip3.jpg" alt="绘画 构图张力与色彩的情绪表达">
+            <img loading="lazy" decoding="async" src="assets/strip1.jpg" alt="绘画 ROMAN">
+            <img loading="lazy" decoding="async" src="assets/strip2.jpg" alt="绘画 出门探险要换上新衣服">
+            <img loading="lazy" decoding="async" src="assets/strip3.jpg" alt="绘画 构图张力与色彩的情绪表达">
           </span>
           <span class="m-foot m-foot--row"><span><b>03</b> 绘画 <i>PAINTING</i></span><span>05 幅作品 <span class="arw">&#8599;</span></span></span>
         </a>
@@ -713,11 +723,11 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       </div>
       <!--MP:s:home-lab--><div class="grid grid-2">
         <a class="lab-card" href="#/games" data-kind="page">
-          <span class="lab-img"><img src="assets/lab-games.jpg" alt="色彩泛滥 游戏封面"></span>
+          <span class="lab-img"><img loading="lazy" decoding="async" src="assets/lab-games.jpg" alt="色彩泛滥 游戏封面"></span>
           <span class="lab-foot"><span><i class="kicker">06 / 小游戏</i><b>色彩泛滥</b></span><span class="lab-go">PLAY <span class="arw">&#8599;</span></span></span>
         </a>
         <a class="lab-card" href="#/tools" data-kind="page">
-          <span class="lab-img"><img src="assets/lab-tools.jpg" alt="充电小队"></span>
+          <span class="lab-img"><img loading="lazy" decoding="async" src="assets/lab-tools.jpg" alt="充电小队"></span>
           <span class="lab-foot"><span><i class="kicker">05 / 小工具</i><b>电量看板</b></span><span class="lab-go">查看工具 <span class="arw">&#8599;</span></span></span>
         </a>
       </div><!--MP:e:home-lab-->
@@ -773,14 +783,14 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     <!--MP:s:pg-3d-banners-->
     <div class="sect-head"><span class="eyebrow is-yellow">作品档案</span><span class="sec-meta">CONCEPT COVER</span></div>
 <div class="split split--lab" role="button" tabindex="0" data-kind="gallery" data-title="物件与打印实验" data-sub="3D PRINT" data-desc="探索形态、层纹与材料的可能性。" data-tags="#3D打印">
-      <div class="split-img"><img src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"></div>
+      <div class="split-img"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="FDM 层纹结 概念配图"></div>
       <div class="split-body">
         <span class="kicker">MAIDPUNK <i>/</i> 3D PRINT</span>
         <h2>物件与打印实验</h2>
         <p>探索形态、层纹与材料的可能性。</p>
         <span class="btn btn-yellow">概念配图 <span class="arw">&#8599;</span></span>
       </div>
-      <template class="mp-slides"><img src="assets/m-fdm.jpg" alt="概念配图" data-label="概念配图"></template>
+      <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/m-fdm.jpg" alt="概念配图" data-label="概念配图"></template>
     </div>
     <!--MP:e:pg-3d-banners-->
     <!--MP:s:pg-3d-items--><!--MP:e:pg-3d-items-->
@@ -815,14 +825,14 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     <!--MP:s:pg-visual-banners-->
     <div class="sect-head"><span class="eyebrow is-yellow">精选视觉项目</span><span class="sec-meta">FEATURED FILE</span></div>
 <div class="split split--lab" role="button" tabindex="0" data-kind="gallery" data-title="灵感闪存计划" data-sub="BRAND STUDY" data-desc="Logo 演绎 · 品牌识别延展" data-tags="#品牌 #Logo">
-      <div class="split-img"><img src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div>
+      <div class="split-img"><img loading="lazy" decoding="async" src="assets/brand-triptych.png" alt="灵感闪存计划 Logo 演绎 黑底黄标 / 蓝底白标 / 黄底黑标"></div>
       <div class="split-body">
         <span class="kicker">MAIDPUNK <i>/</i> BRAND STUDY</span>
         <h2>灵感闪存计划</h2>
         <p>Logo 演绎 &middot; 品牌识别延展</p>
         <span class="btn btn-yellow">品牌视觉 <span class="arw">&#8599;</span></span>
       </div>
-      <template class="mp-slides"><img src="assets/panel-black.png" alt="黑底黄标" data-label="黑底黄标"><img src="assets/panel-blue.png" alt="蓝底白标" data-label="蓝底白标"><img src="assets/panel-yellow.png" alt="黄底黑标" data-label="黄底黑标"></template>
+      <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/panel-black.png" alt="黑底黄标" data-label="黑底黄标"><img loading="lazy" decoding="async" src="assets/panel-blue.png" alt="蓝底白标" data-label="蓝底白标"><img loading="lazy" decoding="async" src="assets/panel-yellow.png" alt="黄底黑标" data-label="黄底黑标"></template>
     </div>
     <!--MP:e:pg-visual-banners-->
     <!--MP:s:pg-visual-items-->
@@ -830,17 +840,17 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
     <div class="grid grid-2">
       <a class="file-card" id="file-01" href="#/visual-design?f=file-01" data-kind="page">
-        <span class="file-img"><img src="assets/kitchen.jpg" alt="奇异厨房系列"></span>
+        <span class="file-img"><img loading="lazy" decoding="async" src="assets/kitchen.jpg" alt="奇异厨房系列"></span>
         <span class="file-foot"><span class="file-row"><span>FILE 01</span><span>2024 &middot; Blender</span></span><span class="file-title">奇异厨房系列<span class="arw">&#8599;</span></span></span>
       </a>
       <a class="file-card" id="file-02" href="#/visual-design?f=file-02" data-kind="page">
-        <span class="file-img"><img src="assets/m-fuji.jpg" alt="富士山车神"></span>
+        <span class="file-img"><img loading="lazy" decoding="async" src="assets/m-fuji.jpg" alt="富士山车神"></span>
         <span class="file-foot"><span class="file-row"><span>FILE 02</span><span>Cinema 4D + Octane</span></span><span class="file-title">富士山车神<span class="arw">&#8599;</span></span></span>
       </a>
     </div>
     <div class="grid grid-2">
       <a class="file-card file-card--poster" id="file-03" href="https://www.zcool.com.cn/work/ZNzA4MDUzODg=.html" target="_blank" rel="noopener noreferrer" data-kind="link" data-href="https://www.zcool.com.cn/work/ZNzA4MDUzODg=.html">
-        <span class="file-img file-img--contain" style="--tone:#191E2B"><img src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></span>
+        <span class="file-img file-img--contain" style="--tone:#191E2B"><img loading="lazy" decoding="async" src="assets/lingdong.jpg" alt="2024 羚动之夜音乐节视觉全案 KV"></span>
         <span class="file-foot"><span class="file-row"><span>FILE 03</span><span class="file-tag">站酷原作 <span class="arw">&#8599;</span></span></span><span class="file-title">2024 羚动之夜音乐节视觉全案 KV</span></span>
       </a>
     </div>
@@ -879,31 +889,31 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
     <div class="grid grid-2 grid-2--paint">
       <div class="paint-card" role="button" tabindex="0" data-kind="gallery" data-title="ROMAN" data-sub="PAINTING" data-tags="#绘画">
-        <span class="paint-stage paint-stage--roman" style="--tone:#21252A"><img src="assets/roman.jpg" alt="ROMAN"></span>
+        <span class="paint-stage paint-stage--roman" style="--tone:#21252A"><img loading="lazy" decoding="async" src="assets/roman.jpg" alt="ROMAN"></span>
         <span class="paint-foot"><span>PAINTING <i>/</i> 01</span><b>ROMAN</b></span>
-        <template class="mp-slides"><img src="assets/roman.jpg" alt="全幅" data-label="全幅"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/roman.jpg" alt="全幅" data-label="全幅"></template>
       </div>
       <div class="paint-card" role="button" tabindex="0" data-kind="gallery" data-title="海绵宝宝：蟹堡王" data-sub="PAINTING" data-tags="#绘画">
-        <span class="paint-stage paint-stage--krusty" style="--tone:#273232"><img src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"></span>
+        <span class="paint-stage paint-stage--krusty" style="--tone:#273232"><img loading="lazy" decoding="async" src="assets/krusty.jpg" alt="海绵宝宝：蟹堡王"></span>
         <span class="paint-foot"><span>PAINTING <i>/</i> 02</span><b>海绵宝宝：蟹堡王</b></span>
-        <template class="mp-slides"><img src="assets/krusty.jpg" alt="全幅" data-label="全幅"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/krusty.jpg" alt="全幅" data-label="全幅"></template>
       </div>
     </div>
     <div class="grid grid-3 grid-3--paint">
       <div class="paint-card" role="button" tabindex="0" data-kind="gallery" data-title="出门探险要换上新衣服" data-sub="PAINTING" data-tags="#绘画">
-        <span class="paint-stage paint-stage--adventure" style="--tone:#293334"><img src="assets/adventure.jpg" alt="出门探险要换上新衣服"></span>
+        <span class="paint-stage paint-stage--adventure" style="--tone:#293334"><img loading="lazy" decoding="async" src="assets/adventure.jpg" alt="出门探险要换上新衣服"></span>
         <span class="paint-foot"><span>PAINTING <i>/</i> 03</span><b>出门探险要换上新衣服</b></span>
-        <template class="mp-slides"><img src="assets/adventure.jpg" alt="全幅" data-label="全幅"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/adventure.jpg" alt="全幅" data-label="全幅"></template>
       </div>
       <div class="paint-card" role="button" tabindex="0" data-kind="gallery" data-title="构图张力与色彩的情绪表达" data-sub="PAINTING" data-tags="#绘画">
-        <span class="paint-stage paint-stage--composition" style="--tone:#2C2F39"><img src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"></span>
+        <span class="paint-stage paint-stage--composition" style="--tone:#2C2F39"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="构图张力与色彩的情绪表达"></span>
         <span class="paint-foot"><span>PAINTING <i>/</i> 04</span><b>构图张力与色彩的情绪表达</b></span>
-        <template class="mp-slides"><img src="assets/composition.jpg" alt="全幅" data-label="全幅"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/composition.jpg" alt="全幅" data-label="全幅"></template>
       </div>
       <div class="paint-card" role="button" tabindex="0" data-kind="gallery" data-title="Archie and Friends 16" data-sub="PAINTING" data-tags="#绘画">
-        <span class="paint-stage paint-stage--archie" style="--tone:#2D261D"><img src="assets/archie.jpg" alt="Archie and Friends 16"></span>
+        <span class="paint-stage paint-stage--archie" style="--tone:#2D261D"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="Archie and Friends 16"></span>
         <span class="paint-foot"><span>PAINTING <i>/</i> 05</span><b>Archie and Friends 16</b></span>
-        <template class="mp-slides"><img src="assets/archie.jpg" alt="全幅" data-label="全幅"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/archie.jpg" alt="全幅" data-label="全幅"></template>
       </div>
     </div>
     <!--MP:e:pg-paint-items-->
@@ -941,14 +951,14 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
 <div class="grid grid-2">
       <button class="photo-card" id="file-03" type="button" data-kind="gallery" data-title="田园写真" data-sub="乡坝头 &middot; 2025" data-desc="天快黑了，画面里却多出了一点光。远处的楼房渐渐暗下去，栏杆前的两个人还抱在一起。" data-tags="#摄影 #暮色">
-        <span class="photo-img"><img src="assets/m-tianyuan.jpg" alt="田园写真"></span>
+        <span class="photo-img"><img loading="lazy" decoding="async" src="assets/m-tianyuan.jpg" alt="田园写真"></span>
         <span class="photo-foot"><span class="file-row"><span>FILE 03</span><span>乡坝头 &middot; 2025</span></span><span class="file-title">田园写真<span class="arw">&#8599;</span></span></span>
-        <template class="mp-slides"><img src="assets/tianyuan-detail.jpg" alt="主图" data-thumb="assets/tianyuan-thumb1.jpg" data-label="主图"><img src="assets/tianyuan-detail.jpg" alt="局部" data-thumb="assets/tianyuan-thumb2.jpg" data-label="局部"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/tianyuan-detail.jpg" alt="主图" data-thumb="assets/tianyuan-thumb1.jpg" data-label="主图"><img loading="lazy" decoding="async" src="assets/tianyuan-detail.jpg" alt="局部" data-thumb="assets/tianyuan-thumb2.jpg" data-label="局部"></template>
       </button>
       <button class="photo-card" id="file-04" type="button" data-kind="gallery" data-title="黑暗料理" data-sub="奇异厨房 &middot; 2025" data-desc="乍看只是一盘红油和辣椒。再看一眼，盘子中央有张猴脸，正从辣椒堆里望出来。" data-tags="#摄影 #奇异厨房">
-        <span class="photo-img"><img src="assets/m-heian.jpg" alt="黑暗料理"></span>
+        <span class="photo-img"><img loading="lazy" decoding="async" src="assets/m-heian.jpg" alt="黑暗料理"></span>
         <span class="photo-foot"><span class="file-row"><span>FILE 04</span><span>奇异厨房 &middot; 2025</span></span><span class="file-title">黑暗料理<span class="arw">&#8599;</span></span></span>
-        <template class="mp-slides"><img src="assets/heian-detail.jpg" alt="主图" data-thumb="assets/heian-thumb1.jpg" data-label="主图"><img src="assets/heian-detail.jpg" alt="局部" data-thumb="assets/heian-thumb2.jpg" data-label="局部"></template>
+        <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/heian-detail.jpg" alt="主图" data-thumb="assets/heian-thumb1.jpg" data-label="主图"><img loading="lazy" decoding="async" src="assets/heian-detail.jpg" alt="局部" data-thumb="assets/heian-thumb2.jpg" data-label="局部"></template>
       </button>
     </div>
     <!--MP:e:pg-photo-items-->
@@ -983,14 +993,14 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     <!--MP:s:pg-tools-banners-->
     <div class="sect-head"><span class="eyebrow is-yellow">实验室档案</span><span class="sec-meta">01 TOOL</span></div>
 <a class="split split--lab" href="https://bcnvymi4ywp8.doubao.link/app/app_17n0d4mxhys" target="_blank" rel="noopener noreferrer">
-      <div class="split-img"><img src="assets/lab-tools.jpg" alt="充电小队"></div>
+      <div class="split-img"><img loading="lazy" decoding="async" src="assets/lab-tools.jpg" alt="充电小队"></div>
       <div class="split-body">
         <span class="kicker">PLAY LAB <i>/</i> TOOL 01</span>
         <h2>电量看板</h2>
         <p>查看设备电量、在线与充电状态。<br>看板每 30 秒自动刷新。</p>
         <span class="btn btn-blue">打开电量看板 <span class="arw">&#8599;</span></span>
       </div>
-      <template class="mp-slides"><img src="assets/lab-tools.jpg" alt="封面" data-label="封面"></template>
+      <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/lab-tools.jpg" alt="封面" data-label="封面"></template>
     </a>
     <!--MP:e:pg-tools-banners-->
     <!--MP:s:pg-tools-items--><!--MP:e:pg-tools-items-->
@@ -1025,14 +1035,14 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     <!--MP:s:pg-games-banners-->
     <div class="sect-head"><span class="eyebrow is-yellow">已收录游戏</span><span class="sec-meta">01 FILE</span></div>
 <div class="split split--lab" role="button" tabindex="0" data-kind="gallery" data-title="色彩泛滥" data-sub="PLAY LAB / GAME 01" data-desc="经典策略益智小游戏" data-tags="#小游戏">
-      <div class="split-img"><img src="assets/lab-games.jpg" alt="色彩泛滥 游戏封面"></div>
+      <div class="split-img"><img loading="lazy" decoding="async" src="assets/lab-games.jpg" alt="色彩泛滥 游戏封面"></div>
       <div class="split-body">
         <span class="kicker">PLAY LAB <i>/</i> GAME 01</span>
         <h2>色彩泛滥</h2>
         <p>经典策略益智小游戏</p>
         <span class="btn btn-blue">游戏预览 <span class="arw">&#8599;</span></span>
       </div>
-      <template class="mp-slides"><img src="assets/lab-games.jpg" alt="游戏封面" data-label="游戏封面"></template>
+      <template class="mp-slides"><img loading="lazy" decoding="async" src="assets/lab-games.jpg" alt="游戏封面" data-label="游戏封面"></template>
     </div>
     <!--MP:e:pg-games-banners-->
     <!--MP:s:pg-games-items--><!--MP:e:pg-games-items-->
@@ -1276,7 +1286,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     modalSub.textContent = card.getAttribute('data-sub') || '';
     if(modalKicker) modalKicker.textContent = card.getAttribute('data-kicker') || '图集';
     gal.innerHTML = SLIDES.map(function(s){
-      return '<img src="' + s.src + '" alt="' + s.alt + '">';
+      return '<img loading="lazy" decoding="async" src="' + s.src + '" alt="' + s.alt + '">';
     }).join('');
     paintThumbs();
     modal.removeAttribute('hidden');
@@ -1413,7 +1423,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     var sp = new Array((indent || 0) + 1).join(' ');
     return sp + '<template class="mp-slides">' + list.map(function (s) {
       var label = s.label || '';
-      return '<img src="' + s.src + '" alt="' + label + '"' +
+      return '<img loading="lazy" decoding="async" src="' + s.src + '" alt="' + label + '"' +
         (s.thumb ? ' data-thumb="' + s.thumb + '"' : '') + ' data-label="' + label + '">';
     }).join('') + '</template>\n';
   }
@@ -1497,12 +1507,36 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
   /* ---------- 首页 ---------- */
   var R = {};
+
+  /* 图床（CDN）前缀：只换域名，图片文件仍在仓库 assets/ 里。
+     生成 HTML 时把 src="assets/ … 替换成 前缀 + assets/ …；不做任何结构改动，
+     所以与 build.py 里的同名后处理逐字节一致（EXPORT MATCH 靠这个）。 */
+  var IMG = '';
+  R.setImgBase = function (b) { IMG = String(b || ''); };
+  R.getImgBase = function () { return IMG; };
+  var JSD = /^https?:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\//i;
+  R.cdn = function (html) {
+    html = String(html);
+    /* 懒加载：首屏那几张（已经把 loading="eager" 写死的）保持立刻加载，其余等滚到附近再取。
+       站点一次性有 100 多张图，全部同步请求会把带宽挤爆，看着就是「图一直在转」。 */
+    html = html.replace(/<img loading="lazy" decoding="async" (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
+    if (!IMG) {
+      /* 关掉图床：把之前内联进来的 jsDelivr 前缀剥回相对路径（自定义域名不剥） */
+      return html
+        .replace(/src="(https?:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/[^"]*\/)assets\//gi, 'src="assets/')
+        .replace(/data-thumb="(https?:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/[^"]*\/)assets\//gi, 'data-thumb="assets/');
+    }
+    return html
+      .replace(/src="assets\//g, 'src="' + IMG + 'assets/')
+      .replace(/data-thumb="assets\//g, 'data-thumb="' + IMG + 'assets/');
+  };
+
   R.fitOf = fitOf;
 
   R['home-feat'] = function (sec) {
     var it = (sec.items || [])[0]; if (!it) return '';
     return '<a class="feat" ' + hitAttr(it) + '>\n' +
-      '        <span class="feat-img"><img src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
+      '        <span class="feat-img"><img loading="lazy" decoding="async" src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
       '        <span class="feat-body">\n' +
       '          <span class="kicker">' + (it.kicker || '') + '</span>\n' +
       '          <span class="feat-num">' + (it.num || '') + '</span>\n' +
@@ -1518,7 +1552,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   R['home-mcards'] = function (sec) {
     return '<div class="grid grid-3">\n' + (sec.items || []).map(function (it) {
       return '        <a class="m-card" ' + hitAttr(it) + '>\n' +
-        '          <span class="m-img"><span class="m-tag">' + (it.tag || '') + '</span><img src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
+        '          <span class="m-img"><span class="m-tag">' + (it.tag || '') + '</span><img loading="lazy" decoding="async" src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
         '          <span class="m-foot"><span class="m-row"><span>' + (it.left || '') + '</span><span>' + (it.right || '') + '</span></span><span class="m-title">' + (it.title || '') + '<span class="arw">' + A + '</span></span></span>\n' +
         slidesHtml(it, 10) +
         '        </a>';
@@ -1530,10 +1564,10 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       var img;
       if (it.strip && it.strip.length) {
         img = '          <span class="m-strip">\n' + it.strip.map(function (s) {
-          return '            <img src="' + (s.src || s) + '" alt="' + (s.alt || it.title || '') + '">';
+          return '            <img loading="lazy" decoding="async" src="' + (s.src || s) + '" alt="' + (s.alt || it.title || '') + '">';
         }).join('\n') + '\n          </span>\n';
       } else {
-        img = '          <span class="m-img"><img src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n';
+        img = '          <span class="m-img"><img loading="lazy" decoding="async" src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n';
       }
       return '        <a class="m-card m-card--wide" ' + hitAttr(it) + '>\n' + img +
         '          <span class="m-foot m-foot--row"><span><b>' + (it.num || '') + '</b> ' + (it.cn || '') + ' <i>' + (it.en || '') + '</i></span><span>' + (it.note || '') + ' <span class="arw">' + A + '</span></span></span>\n' +
@@ -1545,7 +1579,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
   R['home-lab'] = function (sec) {
     return '<div class="grid grid-2">\n' + (sec.items || []).map(function (it) {
       return '        <a class="lab-card" ' + hitAttr(it) + '>\n' +
-        '          <span class="lab-img"><img src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
+        '          <span class="lab-img"><img loading="lazy" decoding="async" src="' + it.cover + '" alt="' + (it.alt || '') + '"></span>\n' +
         '          <span class="lab-foot"><span><i class="kicker">' + (it.kicker || '') + '</i><b>' + (it.title || '') + '</b></span><span class="lab-go">' + (it.go || 'PLAY') + ' <span class="arw">' + A + '</span></span></span>\n' +
         slidesHtml(it, 10) +
         '        </a>';
@@ -1570,7 +1604,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       var tid = it.id ? ' id="' + it.id + '"' : '';
       var arrow = (poster && !it.titleArrow) ? '' : '<span class="arw">' + A + '</span>';
       return '      <a class="' + cls + '"' + tid + ' ' + hitAttr(it) + '>\n' +
-        '        <span class="' + imgcls + '"' + tstyle + '><img src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
+        '        <span class="' + imgcls + '"' + tstyle + '><img loading="lazy" decoding="async" src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
         '        <span class="file-foot"><span class="file-row">' + row + '</span><span class="file-title">' + (it.title || '') + arrow + '</span></span>\n' +
         slidesHtml(it, 8) +
         '      </a>';
@@ -1588,7 +1622,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       var fit = fitOf(it, 'paint');
       var cls = 'paint-stage paint-stage--' + (it.stage || 'roman') + (fit === 'contain' ? '' : ' is-fill');
       return '      <div class="paint-card"' + galleryRole(it) + '>\n' +
-        '        <span class="' + cls + '"' + toneStyle(it, fit) + '><img src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
+        '        <span class="' + cls + '"' + toneStyle(it, fit) + '><img loading="lazy" decoding="async" src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
         '        <span class="paint-foot"><span>PAINTING <i>/</i> ' + (it.no || '') + '</span><b>' + (it.title || '') + '</b></span>\n' +
         slidesHtml(it, 8) +
         '      </div>';
@@ -1606,7 +1640,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       var fit = fitOf(it, 'photo');
       var imgcls = fit === 'contain' ? 'photo-img photo-img--contain' : 'photo-img';
       return '      <button class="photo-card"' + tid + ' type="button"' + galleryAttrs(it) + '>\n' +
-        '        <span class="' + imgcls + '"' + toneStyle(it, fit) + '><img src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
+        '        <span class="' + imgcls + '"' + toneStyle(it, fit) + '><img loading="lazy" decoding="async" src="' + (it.cover || '') + '" alt="' + (it.alt || '') + '"></span>\n' +
         '        <span class="photo-foot"><span class="file-row"><span>' + (it.no || '') + '</span><span>' + (it.sub || '') + '</span></span><span class="file-title">' + (it.title || '') + '<span class="arw">' + A + '</span></span></span>\n' +
         slidesHtml(it, 8) +
         '      </button>';
@@ -1637,7 +1671,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     }
     var imgcls = (b.fit || 'cover') === 'contain' ? 'split-img split-img--contain' : 'split-img';
     var img = b.cover
-      ? '<div class="' + imgcls + '"><img src="' + b.cover + '" alt="' + (b.alt || '') + '"></div>'
+      ? '<div class="' + imgcls + '"><img loading="lazy" decoding="async" src="' + b.cover + '" alt="' + (b.alt || '') + '"></div>'
       : '<div class="' + imgcls + ' split-img--empty"></div>';
     return start + '\n' +
       '      ' + img + '\n' +
@@ -1752,6 +1786,8 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
 
   R.exportSite = function (tpl, model) {
     R._model = model;   // 只挂在渲染器上，不写进内容模型（写入会造成循环引用）
+    var ig = model && model.opts && model.opts.img;
+    R.setImgBase((ig && ig.on !== false) ? (ig.base || '') : '');
     var html = tpl;
     (model.sections || []).forEach(function (sec) {
       var begin = '<!--MP:s:' + sec.id + '-->';
@@ -1780,7 +1816,7 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     if (ia >= 0 && ic > ia) {
       html = html.slice(0, ia + ib.length) + indexCards(!!(model.opts && model.opts.homeAccent)) + html.slice(ic);
     }
-    return html;
+    return R.cdn(html);
   };
 
   R.TYPES = R;
@@ -1806,10 +1842,42 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
     var r = document.createRange();
     r.setStartAfter(s); r.setEndBefore(e);
     r.deleteContents();
-    if(html) r.insertNode(r.createContextualFragment(html));
+    if(html){
+      html = MPRender.cdn ? MPRender.cdn(html) : html;
+      r.insertNode(r.createContextualFragment(html));
+    }
     return true;
   }
+
+  /* 图床前缀：构建时写死的那份在 window.MP_IMG_BASE 上；
+     云端内容里改了图床就在页面里整体换域名，不用重新部署 */
+  function imgBaseOf(m){
+    var c = m && m.opts && m.opts.img;
+    if(!c || c.on === false) return '';
+    return String(c.base || '');
+  }
+  function rebase(nb){
+    var old = window.MP_IMG_BASE || '';
+    if(nb === old) return;
+    window.MP_IMG_BASE = nb;
+    var list = document.images, i, im, s;
+    for(i = 0; i < list.length; i++){
+      im = list[i]; s = im.getAttribute('src') || '';
+      if(im.hasAttribute('data-cdnfail')) continue;
+      if(old && s.indexOf(old) === 0) s = s.slice(old.length);
+      if(nb && s.indexOf('assets/') === 0) im.setAttribute('src', nb + s);
+      else if(!nb && s !== (im.getAttribute('src') || '')) im.setAttribute('src', s);
+    }
+  }
+
+  function visitApply(model){
+    var v = model && model.opts && model.opts.visit;
+    if(!v || typeof window.MP_VISIT_SET !== 'function') return;
+    window.MP_VISIT_SET(v);
+  }
+
   function apply(model){
+    MPRender.setImgBase(imgBaseOf(model));
     (model.sections || []).forEach(function(sec){
       if(sec.page && sec.page !== 'home'){
         replaceRegion(sec.id, MPRender.pageRegion(sec));
@@ -1824,6 +1892,8 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       replaceRegion(k, model.text[k]);
     });
     replaceRegion('home-idx', MPRender.indexCards(!!(model.opts && model.opts.homeAccent)));
+    rebase(imgBaseOf(model));
+    visitApply(model);
   }
 
   fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'})
@@ -1833,6 +1903,61 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       apply(model);
     })
     .catch(function(){ /* 没有云端内容就用写死在页面里的这一份 */ });
+})();
+</script>
+<script>window.MP_VISIT={"on": false, "url": "", "key": "", "table": "site_visits"};
+
+/* ---------- 访客记录：往 Supabase 匿名写一条（只写不读；读取在配置台用口令走 RPC） ---------- */
+(function(){
+  var CFG = window.MP_VISIT || {};
+  var seen = {};
+  function sid(){
+    try{
+      var s = sessionStorage.getItem('mp_sid');
+      if(!s){ s = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); sessionStorage.setItem('mp_sid', s); }
+      return s;
+    }catch(e){ return ''; }
+  }
+  function refHost(r){
+    try{ return r ? (new URL(r)).hostname : ''; }catch(e){ return ''; }
+  }
+  function tz(){
+    try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ return ''; }
+  }
+  function send(){
+    if(!CFG || !CFG.on || !CFG.url || !CFG.key) return;
+    var path = location.hash || '#/';
+    if(seen[path]) return;
+    seen[path] = 1;
+    try{ if(sessionStorage.getItem('mp_v:' + path)) return; sessionStorage.setItem('mp_v:' + path, '1'); }catch(e){}
+    var body = {
+      path: path,
+      title: (document.title || '').slice(0, 120),
+      ref: (document.referrer || '').slice(0, 300),
+      refhost: refHost(document.referrer),
+      ua: (navigator.userAgent || '').slice(0, 300),
+      lang: navigator.language || '',
+      vw: window.innerWidth || 0, vh: window.innerHeight || 0,
+      sw: (window.screen && screen.width) || 0, sh: (window.screen && screen.height) || 0,
+      tz: tz(),
+      sid: sid()
+    };
+    try{
+      fetch(String(CFG.url).replace(/\/+$/, '') + '/rest/v1/' + (CFG.table || 'site_visits'), {
+        method: 'POST', keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': CFG.key,
+          'Authorization': 'Bearer ' + CFG.key,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(body)
+      }).catch(function(){});
+    }catch(e){}
+  }
+  window.MP_VISIT_SET = function(v){ CFG = v || {}; send(); };
+  send();
+  window.addEventListener('hashchange', function(){ setTimeout(send, 220); });
 })();
 </script>
 </body>
