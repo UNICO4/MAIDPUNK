@@ -1144,9 +1144,13 @@ var VISIT_SQL = "-- 在 Supabase 的 SQL Editor 里整段执行一次（执行�
 ");\n" +
 "create index if not exists site_visits_created_idx on public.site_visits (created_at desc);\n" +
 "alter table public.site_visits enable row level security;\n" +
+"-- 权限：匿名只能 insert（写），不能 select（读）\n" +
+"revoke all on public.site_visits from anon, authenticated;\n" +
+"grant insert on public.site_visits to anon, authenticated;\n" +
+"grant usage, select on sequence public.site_visits_id_seq to anon, authenticated;\n" +
 "drop policy if exists vis_ins on public.site_visits;\n" +
 "create policy vis_ins on public.site_visits for insert to anon, authenticated with check (true);\n" +
-"revoke select on public.site_visits from anon, authenticated;\n" +
+"-- 读取：必须带口令，走这个函数（不要在网页里暴露读权限）\n" +
 "create or replace function public.visits_recent(pass text, lim int default 300)\n" +
 "returns setof public.site_visits language plpgsql security definer set search_path = public as $$\n" +
 "begin\n" +
