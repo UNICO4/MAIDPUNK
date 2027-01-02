@@ -1596,10 +1596,12 @@ function visitRecBox(){
     return '<div class="vempty">还没有记录。两种可能：一是站点还没被打开过（新开一个标签访问官网就会写一条），二是「读取口令」和 SQL 里存的口令不一致。改完点右上「刷新记录」。</div>';
   }
   var st = visStat(), ms = visMore();
+  var noIp = VIS.rows.filter(function(r){ return !String(r.ip || '').trim(); }).length;
   var h = '<div class="vsum">共 <b>' + st.total + '</b> 条 · 今日 <b>' + st.today + '</b> · 近 7 天 <b>' + st.pv7 +
     '</b> 次浏览 / <b>' + st.uv7 + '</b> 位访客' +
     (ms.has ? ' · 新访 <b>' + ms.nv + '</b> · 回访 <b>' + ms.rv + '</b> · 平均停留 <b>' + ms.dwell +
       '</b>' + (ms.scroll ? ' · 平均滚动 <b>' + ms.scroll + '%</b>' : '') : '') +
+    (noIp ? ' · <span title="这些记录是在 IP 列启用之前写入的，当时没存 IP，补不了归属地">缺 IP <b>' + noIp + '</b> 条</span>' : '') +
     '<span class="vhip">点任意一行展开详情</span></div>';
   h += '<div class="vtablewrap"><table class="vtbl"><thead><tr>' +
     '<th>时间</th><th>页面</th><th>设备</th><th>屏幕</th><th>位置</th><th>停留</th><th>滚动</th><th>来源</th>' +
@@ -1612,7 +1614,9 @@ function visitRecBox(){
       '<td class="p">' + esc(r.path || '—') + '</td>' +
       '<td>' + esc(dev) + '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.ip || '') + '</div></td>' +
       '<td class="m">' + esc((r.vw || 0) + '×' + (r.vh || 0)) + (r.dpr && r.dpr != 1 ? '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.dpr + 'x') + '</div>' : '') + '</td>' +
-      '<td>' + (loc ? esc(loc) : '<span class="m" style="color:#5F5D59">—</span>') +
+      '<td>' + (loc ? esc(loc) : (String(r.ip || '').trim()
+          ? '<span class="m" style="color:#5F5D59">—</span>'
+          : '<span class="m" style="color:#5F5D59" title="这条记录写入时还没存 IP，无法查归属地">无 IP</span>')) +
         (r.isp ? '<div class="m" style="font-size:10px;color:#5F5D59">' + esc(r.isp) + '</div>' : '') + '</td>' +
       '<td class="m">' + (r.dwell ? esc(Math.round(r.dwell / 1000) + 's') : '—') + '</td>' +
       '<td class="m">' + (r.scroll != null ? esc(r.scroll + '%') : '—') + '</td>' +
