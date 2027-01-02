@@ -1943,7 +1943,10 @@ a:hover .arw,button:hover .arw{transform:translate(2px,-2px)}
       sid: sid()
     };
     try{
-      fetch(String(CFG.url).replace(/\/+$/, '') + '/rest/v1/' + (CFG.table || 'site_visits'), {
+      /* 配置台里可能粘了 Supabase「数据 API」页给的 …/rest/v1/ 整串，
+         这里统一剥成域名再拼，否则会变成 /rest/v1/rest/v1/… → 404 */
+      var BASE = String(CFG.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1\/?$/i, '');
+      fetch(BASE + '/rest/v1/' + (CFG.table || 'site_visits'), {
         method: 'POST', keepalive: true,
         headers: {
           'Content-Type': 'application/json',
